@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="502" height="244" viewBox="0 0 502 244" role="img" aria-label="相位 90 度。经过第二次 H 后，读到 0 的概率为 50.0%，读到 1 的概率为 50.0%。">
+    <title>相位 90 度。经过第二次 H 后，读到 0 的概率为 50.0%，读到 1 的概率为 50.0%。</title>
+    <rect width="502" height="244" rx="12" fill="#f4f8fa"/>
+    <g fill="#173342" font-size="17" font-family="system-ui, -apple-system, sans-serif">
+    <text x="24" y="32" font-weight="650">相对相位</text>
+    <text x="251" y="32" font-weight="650">第二个 H 门后</text>
+    <circle cx="122" cy="132" r="68" fill="white" stroke="#c9d9de" stroke-width="2"/>
+    <path d="M 40 132 H 199 M 122 54 V 211" stroke="#c9d9de" stroke-width="2"/>
+    <text x="186" y="155" font-size="15">实</text>
+    <text x="133" y="70" font-size="15">虚</text>
+    <line x1="122" y1="132" x2="190" y2="132" stroke="#173342" stroke-width="3" stroke-dasharray="4 5"/>
+    <line x1="122" y1="132" x2="122" y2="64" stroke="#6c4bc0" stroke-width="4"/>
+    <circle cx="122" cy="132" r="4" fill="#173342"/>
+    <circle cx="122" cy="64" r="6" fill="#6c4bc0" stroke="white" stroke-width="2"/>
+    <text x="24" y="228" fill="#6c4bc0" font-size="18">φ = 90°</text>
+    <text x="251" y="75">读数与概率</text>
+    
+    <text x="251" y="131" font-size="20">0</text>
+    <rect x="284" y="111" width="141" height="26" rx="5" fill="#e1e9ed"/>
+    <rect x="284" y="111" width="70.5" height="26" rx="5" fill="#087b70"/>
+    <text x="484" y="131" text-anchor="end" font-size="19">50.0%</text>
+    <text x="251" y="189" font-size="20">1</text>
+    <rect x="284" y="169" width="141" height="26" rx="5" fill="#e1e9ed"/>
+    <rect x="284" y="169" width="70.5" height="26" rx="5" fill="#6c4bc0"/>
+    <text x="484" y="189" text-anchor="end" font-size="19">50.0%</text>
+  </g>
+  </svg>

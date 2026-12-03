@@ -1,0 +1,236 @@
+{
+  "formatVersion": 1,
+  "id": "crypto-and-quantum",
+  "title": "现代密码学与量子计算",
+  "description": "从一场公开网络通信出发，依次建立公钥密码、量子态与算法、信道和容错的基本语言，再讨论量子威胁、后量子迁移、密文计算、验证和量子网络。",
+  "language": "zh-CN",
+  "chapters": [
+    {
+      "id": "introduction",
+      "file": "introduction.md",
+      "title": "序章 · 公开网络中的秘密"
+    },
+    {
+      "id": "cryptography",
+      "file": "modern-cryptography/introduction.md",
+      "title": "第一编 · 公开信道上的密码学"
+    },
+    {
+      "id": "crypto-plain-roles",
+      "file": "modern-cryptography/01-plain-roles.md",
+      "title": "一次安全连接需要哪些秘密"
+    },
+    {
+      "id": "crypto-plain-rsa-ecc",
+      "file": "modern-cryptography/02-plain-rsa-ecc.md",
+      "title": "模运算、循环群与公钥难题"
+    },
+    {
+      "id": "crypto-rsa",
+      "file": "modern-cryptography/04-rsa.md",
+      "title": "RSA 的模幂、陷门与编码"
+    },
+    {
+      "id": "crypto-elliptic-curves",
+      "file": "modern-cryptography/05-elliptic-curves.md",
+      "title": "椭圆曲线、密钥交换与签名"
+    },
+    {
+      "id": "crypto-security",
+      "file": "modern-cryptography/07-security.md",
+      "title": "安全游戏、归约与工作量"
+    },
+    {
+      "id": "crypto-protocols",
+      "file": "modern-cryptography/06-protocols.md",
+      "title": "TLS 握手、身份与会话密钥"
+    },
+    {
+      "id": "crypto-plain-web-and-change",
+      "file": "modern-cryptography/03-plain-web-and-change.md",
+      "title": "网站连接、链上授权与密钥寿命"
+    },
+    {
+      "id": "crypto-classical-research",
+      "file": "modern-cryptography/10-classical-research.md",
+      "title": "整数分解与曲线离散对数的经典算法"
+    },
+    {
+      "id": "quantum-computing",
+      "file": "quantum-computing/introduction.md",
+      "title": "第二编 · 量子态、纠缠与算法"
+    },
+    {
+      "id": "quantum-plain-qubits",
+      "file": "quantum-computing/01-plain-qubits.md",
+      "title": "量子比特、相位与干涉"
+    },
+    {
+      "id": "quantum-state-measurement",
+      "file": "quantum-computing/04-state-measurement.md",
+      "title": "量子态、测量与复合系统"
+    },
+    {
+      "id": "quantum-gates-circuits",
+      "file": "quantum-computing/05-gates-circuits.md",
+      "title": "量子门与可逆电路"
+    },
+    {
+      "id": "quantum-bell-and-teleportation",
+      "file": "quantum-computing/16-bell-and-teleportation.md",
+      "title": "贝尔检验与量子传态"
+    },
+    {
+      "id": "quantum-plain-computing",
+      "file": "quantum-computing/02-plain-computing.md",
+      "title": "从经典函数到量子查询"
+    },
+    {
+      "id": "quantum-algorithms",
+      "file": "quantum-computing/06-quantum-algorithms.md",
+      "title": "相位估计、Shor 与 Grover"
+    },
+    {
+      "id": "quantum-simulation",
+      "file": "quantum-computing/09-simulation-and-qsvt.md",
+      "title": "量子模拟、块编码与 QSVT"
+    },
+    {
+      "id": "quantum-classical-simulability",
+      "file": "quantum-computing/11-classical-simulability.md",
+      "title": "量子电路的经典模拟"
+    },
+    {
+      "id": "quantum-machines",
+      "file": "quantum-computing/part-machines.md",
+      "title": "第三编 · 量子机器、信道与容错"
+    },
+    {
+      "id": "quantum-plain-machines",
+      "file": "quantum-computing/03-plain-machines.md",
+      "title": "一轮量子实验怎样运行"
+    },
+    {
+      "id": "quantum-hardware-noise",
+      "file": "quantum-computing/07-hardware-noise.md",
+      "title": "量子门的硬件实现与噪声"
+    },
+    {
+      "id": "quantum-channel-capacity",
+      "file": "quantum-computing/17-channel-capacity.md",
+      "title": "信道、环境与量子容量"
+    },
+    {
+      "id": "quantum-error-correction",
+      "file": "quantum-computing/08-error-correction.md",
+      "title": "量子纠错与容错计算"
+    },
+    {
+      "id": "quantum-scalable-fault-tolerance",
+      "file": "quantum-computing/10-scalable-fault-tolerance.md",
+      "title": "表面码、qLDPC 与扩展成本"
+    },
+    {
+      "id": "quantum-magic-resources",
+      "file": "quantum-computing/12-magic-and-non-clifford.md",
+      "title": "魔态注入、蒸馏与工厂"
+    },
+    {
+      "id": "quantum-mana-and-magic",
+      "file": "quantum-computing/14-magic-resource-theory.md",
+      "title": "魔态资源理论与 Mana"
+    },
+    {
+      "id": "quantum-bound-magic",
+      "file": "quantum-computing/15-magic-transformations.md",
+      "title": "束缚魔态、转化与催化"
+    },
+    {
+      "id": "connections",
+      "file": "connections/introduction.md",
+      "title": "第四编 · 量子威胁与密码迁移"
+    },
+    {
+      "id": "shor-and-public-keys",
+      "file": "connections/01-shor-and-public-keys.md",
+      "title": "分解、离散对数与隐藏子群"
+    },
+    {
+      "id": "quantum-adversaries",
+      "file": "connections/04-quantum-adversaries.md",
+      "title": "量子对手与安全证明"
+    },
+    {
+      "id": "quantum-resource-estimates",
+      "file": "connections/02-resource-estimates.md",
+      "title": "RSA 与 ECC 的量子资源估算"
+    },
+    {
+      "id": "crypto-post-quantum",
+      "file": "modern-cryptography/08-post-quantum.md",
+      "title": "后量子密码与混合握手"
+    },
+    {
+      "id": "crypto-lattice-research",
+      "file": "modern-cryptography/11-lattice-research.md",
+      "title": "模格密码与准多项式量子算法"
+    },
+    {
+      "id": "crypto-code-and-hash",
+      "file": "modern-cryptography/13-code-and-hash-cryptography.md",
+      "title": "编码型封装与哈希型签名"
+    },
+    {
+      "id": "privacy-verification-networks",
+      "file": "connections/part-verification-networks.md",
+      "title": "第五编 · 密文计算、验证与量子网络"
+    },
+    {
+      "id": "crypto-homomorphic-encryption",
+      "file": "modern-cryptography/12-homomorphic-encryption.md",
+      "title": "同态加密与密文计算"
+    },
+    {
+      "id": "verifying-quantum-computations",
+      "file": "connections/05-verifying-quantum-computations.md",
+      "title": "用密码学验证量子计算"
+    },
+    {
+      "id": "quantum-channels-and-repeaters",
+      "file": "quantum-computing/13-channels-and-repeaters.md",
+      "title": "纠缠交换与量子中继"
+    },
+    {
+      "id": "quantum-key-distribution",
+      "file": "connections/06-quantum-key-distribution.md",
+      "title": "量子密钥分发"
+    },
+    {
+      "id": "worked-problems",
+      "file": "connections/03-worked-problems.md",
+      "title": "附录 A · 联读习题与解答"
+    },
+    {
+      "id": "crypto-current-evidence",
+      "file": "modern-cryptography/09-current-evidence.md",
+      "title": "附录 B · 密码学公开证据核查"
+    }
+  ],
+  "components": {
+    "elliptic-curve-steps": {
+      "entry": "interactives/elliptic-curve-steps.js"
+    },
+    "logical-distance": {
+      "entry": "interactives/logical-distance.js"
+    },
+    "interference-phase": {
+      "entry": "interactives/interference-phase.js"
+    },
+    "bell-visibility": {
+      "entry": "interactives/bell-visibility.js"
+    },
+    "grover-rotation": {
+      "entry": "interactives/grover-rotation.js"
+    }
+  }
+}

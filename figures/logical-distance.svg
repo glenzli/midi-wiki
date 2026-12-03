@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="363" viewBox="0 0 436 363">
+<style>
+  :root { color-scheme: light dark; 
+  --ink: light-dark(#20263a, #e8ecf5);
+  --subtle: light-dark(#485570, #b5bfd4);
+  --rule: light-dark(#cbd2de, #56617a);
+  --paper: light-dark(#fafbfe, #1b2030);
+  --purple: light-dark(#6735a5, #c5a2ff);
+  --teal: light-dark(#006955, #68d8b7);
+  --band-a: light-dark(#ecf0f7, #262e44);
+  --band-b: light-dark(#ede5f7, #32244c);
+  --band-c: light-dark(#e2f4ee, #173d3a);
+ }
+  
+  svg { color: var(--ink); font: 14px system-ui, sans-serif; }
+  text { fill: currentColor; }
+  .ticks { fill: var(--subtle); }
+  .axis { fill: none; stroke: var(--subtle); stroke-width: 1.2; }
+  .grid { stroke: var(--rule); stroke-width: 0.85; }
+  .limit { stroke: var(--teal); stroke-width: 1.9; stroke-dasharray: 5 4; fill: none; }
+  .series { fill: none; stroke: var(--purple); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sample { fill: var(--purple); }
+  .cursor { fill: none; stroke: var(--ink); stroke-dasharray: 2 3; stroke-width: 1.3; }
+  .selected { fill: var(--paper); stroke: var(--purple); stroke-width: 3; }
+  .band-a { fill: var(--band-a); }
+  .band-b { fill: var(--band-b); }
+  .band-c { fill: var(--band-c); }
+
+  .heading { font-weight: 650; font-size: 18px; }
+  .caption { fill: var(--subtle); font-size: 14px; }
+</style>
+<title>从逻辑错误率读出码距开销</title>
+<desc>奇数码距下合并界估值的对数图。实线为总失败合并界估值，虚线为目标上限。标记点是模型中的最小达标码距。</desc>
+<rect x="0.5" y="0.5" width="435" height="362" rx="12" fill="var(--paper)" stroke="var(--rule)"/>
+<text x="18" y="30" class="heading">从逻辑错误率读出码距开销</text>
+<text x="18" y="52" class="caption">奇数码距的示意标度，A = 0.1，r = 0.10，N = 10⁸</text>
+<svg x="10" y="64" width="416" height="216" viewBox="0 0 416 216">
+    
+      <line x1="51" y1="20" x2="396" y2="20" class="grid"/>
+      <text x="44" y="24.5" text-anchor="end" class="ticks">1</text>
+    
+      <line x1="51" y1="69.66666666666666" x2="396" y2="69.66666666666666" class="grid"/>
+      <text x="44" y="74.16666666666666" text-anchor="end" class="ticks">10⁻⁵</text>
+    
+      <line x1="51" y1="119.33333333333333" x2="396" y2="119.33333333333333" class="grid"/>
+      <text x="44" y="123.83333333333333" text-anchor="end" class="ticks">10⁻¹⁰</text>
+    
+      <line x1="51" y1="169" x2="396" y2="169" class="grid"/>
+      <text x="44" y="173.5" text-anchor="end" class="ticks">10⁻¹⁵</text>
+    
+    <line x1="51" y1="39.86666666666667" x2="396" y2="39.86666666666667" class="limit"/>
+    <path class="axis" d="M 51 20 V 169 H 396"/>
+    
+      <path class="axis" d="M 51 169 v 4"/>
+      <text x="51" y="188" text-anchor="middle" class="ticks">3</text>
+    
+      <path class="axis" d="M 141.78947368421052 169 v 4"/>
+      <text x="141.78947368421052" y="188" text-anchor="middle" class="ticks">13</text>
+    
+      <path class="axis" d="M 232.57894736842104 169 v 4"/>
+      <text x="232.57894736842104" y="188" text-anchor="middle" class="ticks">23</text>
+    
+      <path class="axis" d="M 323.36842105263156 169 v 4"/>
+      <text x="323.36842105263156" y="188" text-anchor="middle" class="ticks">33</text>
+    
+      <path class="axis" d="M 396 169 v 4"/>
+      <text x="396" y="188" text-anchor="middle" class="ticks">41</text>
+    
+    <polyline points="51,20 69.15789473684211,20 87.31578947368422,20 105.47368421052632,20 123.63157894736842,20 141.78947368421052,20 159.94736842105263,29.933333333333334 178.10526315789474,39.86666666666667 196.26315789473685,49.8 214.42105263157896,59.733333333333334 232.57894736842104,69.66666666666666 250.73684210526315,79.6 268.89473684210526,89.53333333333333 287.0526315789474,99.46666666666667 305.2105263157895,109.4 323.36842105263156,119.33333333333333 341.5263157894737,129.26666666666665 359.6842105263158,139.2 377.8421052631579,149.13333333333333 396,159.06666666666666" class="series"/>
+    <circle cx="51" cy="20" r="2.4" class="sample"/><circle cx="69.15789473684211" cy="20" r="2.4" class="sample"/><circle cx="87.31578947368422" cy="20" r="2.4" class="sample"/><circle cx="105.47368421052632" cy="20" r="2.4" class="sample"/><circle cx="123.63157894736842" cy="20" r="2.4" class="sample"/><circle cx="141.78947368421052" cy="20" r="2.4" class="sample"/><circle cx="159.94736842105263" cy="29.933333333333334" r="2.4" class="sample"/><circle cx="178.10526315789474" cy="39.86666666666667" r="2.4" class="sample"/><circle cx="196.26315789473685" cy="49.8" r="2.4" class="sample"/><circle cx="214.42105263157896" cy="59.733333333333334" r="2.4" class="sample"/><circle cx="232.57894736842104" cy="69.66666666666666" r="2.4" class="sample"/><circle cx="250.73684210526315" cy="79.6" r="2.4" class="sample"/><circle cx="268.89473684210526" cy="89.53333333333333" r="2.4" class="sample"/><circle cx="287.0526315789474" cy="99.46666666666667" r="2.4" class="sample"/><circle cx="305.2105263157895" cy="109.4" r="2.4" class="sample"/><circle cx="323.36842105263156" cy="119.33333333333333" r="2.4" class="sample"/><circle cx="341.5263157894737" cy="129.26666666666665" r="2.4" class="sample"/><circle cx="359.6842105263158" cy="139.2" r="2.4" class="sample"/><circle cx="377.8421052631579" cy="149.13333333333333" r="2.4" class="sample"/><circle cx="396" cy="159.06666666666666" r="2.4" class="sample"/>
+    <path class="cursor" d="M 178.10526315789474 169 V 39.86666666666667"/>
+    <circle cx="178.10526315789474" cy="39.86666666666667" r="5" class="selected"/>
+    <text x="51" y="14" font-weight="600">合并界估值（对数刻度）</text>
+    <text x="223.5" y="210" text-anchor="middle" class="ticks">码距 d</text>
+  </svg>
+<text x="18" y="302" class="caption">虚线为目标上限 ε = 10⁻²。标记点 d = 17 首次达标。</text>
+<text x="18" y="324" class="caption">每逻辑位置 1.00 × 10⁻¹⁰，总失败界 1.00 × 10⁻²。</text>
+<text x="18" y="346" class="caption">孤立旋转补丁需 577 个物理比特。</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="363" viewBox="0 0 436 363">
+<style>
+  :root { color-scheme: light dark; 
+  --ink: light-dark(#20263a, #e8ecf5);
+  --subtle: light-dark(#485570, #b5bfd4);
+  --rule: light-dark(#cbd2de, #56617a);
+  --paper: light-dark(#fafbfe, #1b2030);
+  --purple: light-dark(#6735a5, #c5a2ff);
+  --teal: light-dark(#006955, #68d8b7);
+  --band-a: light-dark(#ecf0f7, #262e44);
+  --band-b: light-dark(#ede5f7, #32244c);
+  --band-c: light-dark(#e2f4ee, #173d3a);
+ }
+  
+  svg { color: var(--ink); font: 14px system-ui, sans-serif; }
+  text { fill: currentColor; }
+  .ticks { fill: var(--subtle); }
+  .axis { fill: none; stroke: var(--subtle); stroke-width: 1.2; }
+  .grid { stroke: var(--rule); stroke-width: 0.85; }
+  .limit { stroke: var(--teal); stroke-width: 1.9; stroke-dasharray: 5 4; fill: none; }
+  .series { fill: none; stroke: var(--purple); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sample { fill: var(--purple); }
+  .cursor { fill: none; stroke: var(--ink); stroke-dasharray: 2 3; stroke-width: 1.3; }
+  .selected { fill: var(--paper); stroke: var(--purple); stroke-width: 3; }
+  .band-a { fill: var(--band-a); }
+  .band-b { fill: var(--band-b); }
+  .band-c { fill: var(--band-c); }
+
+  .heading { font-weight: 650; font-size: 18px; }
+  .caption { fill: var(--subtle); font-size: 14px; }
+</style>
+<title>同一噪声模型下的两道门槛</title>
+<desc>紫色实线 S = 2√2 v，绿色虚线 S = 2。横轴标出可分边界 1/3 和固定测量的 CHSH 边界 1/√2。</desc>
+<rect x="0.5" y="0.5" width="435" height="362" rx="12" fill="var(--paper)" stroke="var(--rule)"/>
+<text x="18" y="30" class="heading">同一噪声模型下的两道门槛</text>
+<text x="18" y="52" class="caption">ρ(v) = v|Φ⁺⟩⟨Φ⁺| + (1−v)I/4</text>
+<svg x="10" y="64" width="416" height="216" viewBox="0 0 416 216">
+    <rect class="band-a" x="50" y="19" width="115.66666666666666" height="147"/>
+    <rect class="band-b" x="165.66666666666666" y="19" width="129.69938640506533" height="147"/>
+    <rect class="band-c" x="295.366053071732" y="19" width="101.63394692826802" height="147"/>
+    
+      <line x1="50" y1="166" x2="397" y2="166" class="grid"/>
+      <text x="43" y="170.5" text-anchor="end" class="ticks">0</text>
+    
+      <line x1="50" y1="114.02765158278876" x2="397" y2="114.02765158278876" class="grid"/>
+      <text x="43" y="118.52765158278876" text-anchor="end" class="ticks">1</text>
+    
+      <line x1="50" y1="62.05530316557753" x2="397" y2="62.05530316557753" class="grid"/>
+      <text x="43" y="66.55530316557753" text-anchor="end" class="ticks">2</text>
+    
+      <line x1="50" y1="19" x2="397" y2="19" class="grid"/>
+      <text x="43" y="23.5" text-anchor="end" class="ticks">2√2</text>
+    
+    <line x1="50" y1="62.05530316557753" x2="397" y2="62.05530316557753" class="limit"/>
+    <path class="axis" d="M 50 19 V 166 H 397"/>
+    
+      <path class="axis" d="M 50 166 v 4"/>
+      <text x="50" y="185" text-anchor="middle" class="ticks">0</text>
+    
+      <path class="axis" d="M 165.66666666666666 166 v 4"/>
+      <text x="165.66666666666666" y="185" text-anchor="middle" class="ticks">1/3</text>
+    
+      <path class="axis" d="M 295.366053071732 166 v 4"/>
+      <text x="295.366053071732" y="185" text-anchor="middle" class="ticks">1/√2</text>
+    
+      <path class="axis" d="M 397 166 v 4"/>
+      <text x="397" y="185" text-anchor="middle" class="ticks">1</text>
+    
+    <line x1="50" y1="166" x2="397" y2="19" class="series"/>
+    <path class="cursor" d="M 258.2 166 V 77.80000000000001"/>
+    <circle cx="258.2" cy="77.80000000000001" r="5" class="selected"/>
+    <text x="50" y="13" font-weight="600">S</text>
+    <text x="223.5" y="209" text-anchor="middle" class="ticks">可见度 v</text>
+  </svg>
+<text x="18" y="302" class="caption">标记点 v = 0.60，S = 1.6971，胜率 71.21%。</text>
+<text x="18" y="324" class="caption">部分转置最小特征值 -0.2000。已纠缠，当前设置给出的 S ≤ 2。</text>
+<text x="18" y="346" class="caption">实线为固定设置下的 S，虚线为局域上界 2。</text>
+</svg>
