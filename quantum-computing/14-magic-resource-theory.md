@@ -16,7 +16,11 @@ $$
 \mathsf{STAB}=\operatorname{conv}\{|\phi\rangle\langle\phi|:\phi\ \text{为纯稳定子态}\}.
 $$
 
-在这个模型里，使用免费态作为输入时，这些操作的每个非零概率分支仍给出免费态。免费是资源账的约定，硬件上每次门与测量仍要花时间并承担误差。把一个外来的 $T|+\rangle$ 注入 Clifford 电路，得到的额外能力与这个输入有关，于是可以问消耗几份输入、能制备哪种输出。
+带经典结果的操作称为**量子仪器**。它由完全正、迹不增的映射 $\{\Lambda_j\}$ 组成，且 $\sum_j\Lambda_j$ 迹保持。输入 $\rho$ 时，第 $j$ 个结果的概率和非零分支的条件态分别是 $p_j=\operatorname{Tr}\Lambda_j(\rho)$ 和 $\rho_j=\Lambda_j(\rho)/p_j$。保留经典标签时，净输出为 $\sum_j|j\rangle\langle j|\otimes \Lambda_j(\rho)$，忘掉标签才得到不带结果的信道。
+
+稳定子操作组成的仪器，对免费输入的每个非零概率分支仍给出免费态。对量子比特，Pauli 测量的这条保证来自[稳定子表的生成元更新](11-classical-simulability.md#稳定子表为何只需多项式空间)。丢弃部分系统时，在纯稳定子态的群平均里，只有丢弃系统上为恒等的项能在部分迹后留下。归一化后得到一个较小稳定子码的混合态，即公共本征空间上的均匀态。将其对易生成元补成一组最大对易约束，可以把均匀混合分解成纯稳定子态。Clifford 共轭、附加免费态、以及对前述步骤的条件组合也都保留分支的免费性。
+
+检查分支很重要。例如一个仪器忽略输入，等概率制备 $|A\rangle$ 或 $Z|A\rangle$ 并报告选择。它的无标记信道总输出 $I/2$。带标记的两支输出都是魔态。免费性的保证须由实际允许的操作推出。免费是资源账的约定，硬件上每次门与测量仍要花时间并承担误差。
 
 称 $M$ 为资源单调量，至少要指定它对哪些确定性操作满足 $M(\Lambda(\rho))\le M(\rho)$。若还对带结果标签的输出满足 $M(\rho)\ge\sum_j p_jM(\rho_j)$，就称它满足强单调性。成功分支的数值可能较高，求和时要把成功率和其他分支一并带上。mana、鲁棒性和稳定子 Rényi 熵在这里用的是不同的定义，因而它们对分支的保证也要分别证明。[Veitch 等，稳定子计算的资源理论](https://doi.org/10.1088/1367-2630/16/1/013009)
 
@@ -32,9 +36,16 @@ $$
 
 $x/2$ 使用域中的逆元。配对 $x$ 与 $-x$，可见结果为实数。沿 $p$ 求和只剩 $x=0$，所以 $\sum_p W_\rho(q,p)=\langle q|\rho|q\rangle$，进而 $\sum_{q,p}W_\rho(q,p)=1$。沿任一轴求和得到相应基的测量分布。单个格子则包含非对角矩阵元，可以为负。
 
-对基态 $|0\rangle$，$W(q,p)=\delta_{q,0}/d$，是一条竖线上的均匀分布。对 $d^{-1/2}\sum_q|q\rangle$，代入后得到 $\delta_{p,0}/d$。单个 qudit 的纯稳定子态对应这张表的所有仿射直线。多份独立系统使用张量积相空间，独立态的表逐格相乘。例如对乘积态，$W_{\rho\otimes\sigma}(u,v)=W_\rho(u)W_\sigma(v)$。
+对基态 $|0\rangle$，$W(q,p)=\delta_{q,0}/d$，是一条竖线上的均匀分布。对 $d^{-1/2}\sum_q|q\rangle$，代入后得到 $\delta_{p,0}/d$。单个 qudit 的纯稳定子态为什么对应仿射直线，可以从测量投影算出来。定义 $X|q\rangle=|q+1\rangle$、$Z|q\rangle=\omega^q|q\rangle$，令 $D_{a,b}=\omega^{ab/2}X^aZ^b$。由 $ZX=\omega XZ$ 得 $D_{a,b}^j=D_{ja,jb}$。非零标签 $(a,b)$ 的 $\omega^s$ 本征投影为 $M_s=d^{-1}\sum_{j\in\mathbb F_d}\omega^{-sj}D_{ja,jb}$。只有恒等项有迹，因此 $M_s$ 秩为一。在线性延拓的 Wigner 公式中，只在 $x=a$ 时能取到 $D_{a,b}$ 的非零矩阵元，于是
 
-Clifford 共轭对这些格子作仿射辛置换。可手算一个例子，令 $U_a|q\rangle=\omega^{aq^2/2}|q\rangle$。矩阵元获得的相位是 $\omega^{aqx}$，于是 $W_{U_a\rho U_a^\dagger}(q,p)=W_\rho(q,p-aq)$。在这套表示下，Gross 的离散 Hudson 定理说明，纯态的 Wigner 表非负，当且仅当它是稳定子态。稳定子混合也有非负表。把这个等价推广到所有混态时会遇到反例，后章会算一张具体的表。[Gross，有限维 Hudson 定理](https://arxiv.org/abs/quant-ph/0602001) · [束缚魔态与态转化](15-magic-transformations.md)
+$$
+ W_{D_{a,b}}(q,p)=d^{-1}\omega^{bq-ap},
+ \qquad W_{M_s}(q,p)=d^{-1}\mathbf1_{\{bq-ap=s\}} .
+$$
+
+改变非零标签和本征值就走遍仿射直线。多份系统使用直积相空间，独立态的表逐格相乘，例如 $W_{\rho\otimes\sigma}(u,v)=W_\rho(u)W_\sigma(v)$。
+
+Clifford 共轭对这些格子作仿射辛置换。这里的辛形式是标签间的交替配对 $[(a,b),(a',b')]=ba'-ab'$，其值决定两个 $D$ 交换时的相位。把标签看成向量，仿射辛置换写成 $u\mapsto Su+t$，其中线性部分 $S$ 保持这个配对，$t$ 是平移。位置和动量因而可以相混，配对关系保持。可手算一个例子，令 $U_a|q\rangle=\omega^{aq^2/2}|q\rangle$。矩阵元获得的相位是 $\omega^{aqx}$，于是 $W_{U_a\rho U_a^\dagger}(q,p)=W_\rho(q,p-aq)$。在这套表示下，Gross 的离散 Hudson 定理说明，纯态的 Wigner 表非负，当且仅当它是稳定子态。稳定子混合也有非负表。把这个等价推广到所有混态时会遇到反例，后章会算一张具体的表。[Gross，有限维 Hudson 定理](https://arxiv.org/abs/quant-ph/0602001) · [束缚魔态与态转化](15-magic-transformations.md)
 
 ## Mana 为何可加，又为何平均不增
 
@@ -58,7 +69,7 @@ $$
 
 第一式让被测位的两个矩阵指标都成为 $q_0$，留下的和就是未测系统上 $\tau_{q_0}$ 的 Wigner 表。对所有 $q_0$ 分支，每个格子的权重恰好被记入一次。一般 Pauli 测量可经 Clifford 化到这一计算基。
 
-因此，记 $\Lambda_j(\rho)=p_j\rho_j$，对应的非负核为 $K_j(v,u)$，则 $\sum_{j,v}K_j(v,u)=1$。三角不等式给出
+沿一条测量历史把这些规则按顺序复合，就得到该分支 $\Lambda_j(\rho)=p_j\rho_j$ 的非负核 $K_j(v,u)$。在每一步计入所有结果及最终相空间点后，每个输入格子的核列和为 $1$，故整次仪器也满足 $\sum_{j,v}K_j(v,u)=1$。对非零概率分支归一化后，三角不等式给出
 
 $$
 \begin{aligned}
@@ -94,7 +105,7 @@ $$
 \sum_j|a_j|,\qquad \sigma_j\ \text{为纯稳定子态}.
 $$
 
-取迹给出 $\sum_j a_j=1$，因此 $\mathcal R\ge1$，且等于 $1$ 当且仅当 $\rho$ 有非负的凸组合。令 $a_j=a_j^+-a_j^-$，其中 $a_j^\pm\ge0$，则目标写成 $\sum_j(a_j^++a_j^-)$，成为线性规划。对矩阵等式引入厄米乘子 $H$，$a_j^+,a_j^-$ 的系数分别为 $1-\operatorname{Tr}(H\sigma_j)$ 与 $1+\operatorname{Tr}(H\sigma_j)$。要求关于所有非负系数的下确界有限，便得到约束。有限维线性规划的强对偶给出
+取迹给出 $\sum_j a_j=1$，因此 $\mathcal R\ge1$，且等于 $1$ 当且仅当 $\rho$ 有非负的凸组合。这样的带符号分解总存在。单比特 Pauli 矩阵可写成对应纯本征投影的差，恒等矩阵可写成它们的和。再取张量积，便能用纯稳定子投影张成全部厄米矩阵。从凸几何看，$\mathcal R(\rho)$ 是对称凸体 $\operatorname{conv}\{\sigma_j,-\sigma_j\}$ 需要放大多少倍才能含有 $\rho$，见证 $H$ 给出这个凸体上的线性不等式。令 $a_j=a_j^+-a_j^-$，其中 $a_j^\pm\ge0$，则目标写成 $\sum_j(a_j^++a_j^-)$，成为线性规划。对矩阵等式引入厄米乘子 $H$，$a_j^+,a_j^-$ 的系数分别为 $1-\operatorname{Tr}(H\sigma_j)$ 与 $1+\operatorname{Tr}(H\sigma_j)$。要求关于所有非负系数的下确界有限，便得到约束。有限维线性规划的强对偶给出
 
 $$
 \mathcal R(\rho)=\max_{H=H^\dagger}
@@ -164,7 +175,7 @@ M_2(A)=-\log_2\left[\frac{1+(1/\sqrt2)^4+(1/\sqrt2)^4}{2}\right]
 =\log_2(4/3).
 $$
 
-Clifford 门只带符号地排列 Pauli 字，因此 $M_\alpha$ 在 Clifford 共轭下不变。纯乘积态的 $p_P$ 分布相乘，所以该熵可加。单调性还需要处理测量与丢弃。在 $\alpha=1$ 时用连续极限定义。对初态、末态均纯的确定性稳定子协议，$0\le\alpha<2$ 有反例，整数 $\alpha\ge2$ 有单调性证明。在后一范围内，线性版本 $1-D^{-1}\sum_P r_P^{2\alpha}$ 满足强单调性，取了对数的 $M_\alpha$ 则有强单调性反例。这里的概率归一化用了 $\operatorname{Tr}(\rho^2)=1$，输入有噪声时需要单独选择混态定义或检验条件。[Leone 等，稳定子 Rényi 熵](https://doi.org/10.1103/PhysRevLett.128.050402) · [Haug 与 Piroli，测量反例](https://arxiv.org/abs/2303.10152) · [Leone 与 Bittel，单调性定理](https://doi.org/10.1103/PhysRevA.110.L040403)
+Clifford 门只带符号地排列 Pauli 字，因此 $M_\alpha$ 在 Clifford 共轭下不变。纯乘积态的 $p_P$ 分布相乘，所以该熵可加。单调性还需要处理测量与丢弃。在 $\alpha=1$ 时用连续极限得到 Shannon 熵，在 $\alpha=0$ 时用右极限，只计非零概率的格子。对初态、末态均纯的确定性稳定子协议，$0\le\alpha<2$ 有反例，整数 $\alpha\ge2$ 有单调性证明。在后一范围内，线性版本 $1-D^{-1}\sum_P r_P^{2\alpha}$ 满足强单调性，取了对数的 $M_\alpha$ 则有强单调性反例。这里的概率归一化用了 $\operatorname{Tr}(\rho^2)=1$，输入有噪声时需要单独选择混态定义或检验条件。[Leone 等，稳定子 Rényi 熵](https://doi.org/10.1103/PhysRevLett.128.050402) · [Haug 与 Piroli，测量反例](https://arxiv.org/abs/2303.10152) · [Leone 与 Bittel，单调性定理](https://doi.org/10.1103/PhysRevA.110.L040403)
 
 ### 两量子比特的极值
 
@@ -195,7 +206,8 @@ $X^{\otimes4}$ 和 $Z^{\otimes4}$ 对易，右边是其共同 $+1$ 子空间投�
 
 <div data-mb-solution="magic-robustness-phase-flip-answer" data-mb-for="magic-robustness-phase-flip">
 
-$Z$ 翻转 $X,Y$ 两个分量，令 $r=\sqrt2(1-2p)$，把 $|Aangle\langle A|$ 分解中的两对系数分别换成 $(1+r)/4$、$(1-r)/4$，可得正确的 Bloch 向量。绝对权重和等于 $\max(1,r)$。取迹与 $X+Y$ 分别给出下界 $1$ 和 $r$，故 $\mathcal R(\rho_p)=\max(1,\sqrt2(1-2p))$。临界值是 $p=(1-1/\sqrt2)/2\approx14.64\%$。这个临界点给出任何稳定子协议都不能跨过的免费边界。具体蒸馏协议的有效阈值由它自己的误差递推决定。
+$Z$ 翻转 $X,Y$ 两个分量，令 $r=\sqrt2(1-2p)$，把 $|A
+angle\langle A|$ 分解中的两对系数分别换成 $(1+r)/4$、$(1-r)/4$，可得正确的 Bloch 向量。绝对权重和等于 $\max(1,r)$。取迹与 $X+Y$ 分别给出下界 $1$ 和 $r$，故 $\mathcal R(\rho_p)=\max(1,\sqrt2(1-2p))$。临界值是 $p=(1-1/\sqrt2)/2\approx14.64\%$。这个临界点给出任何稳定子协议都不能跨过的免费边界。具体蒸馏协议的有效阈值由它自己的误差递推决定。
 
 </div>
 

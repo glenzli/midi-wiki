@@ -46,14 +46,24 @@ $$
 
 ## 从一个秘密派生不同的密钥
 
-TLS 1.3 使用 HKDF。对密钥调度用到的哈希 $H$，提取操作采用
+TLS 1.3 使用 HKDF。它的有键哈希接口是 HMAC。设 $\widehat K$ 为按 HMAC 规则规范化后的密钥。若原密钥长于哈希输入块长，先对其求摘要，再补零到块长。其余密钥直接补零。令 $\mathrm{ipad},\mathrm{opad}$ 为同长度、分别重复字节 $\mathtt{36}$ 和 $\mathtt{5c}$ 得到的掩码。定义
+
+$$
+\operatorname{HMAC}_H(K,M)=
+H\big((\widehat K\oplus\mathrm{opad})\mathbin{\Vert}
+       H((\widehat K\oplus\mathrm{ipad})\mathbin{\Vert} M)\big).
+$$
+
+在其伪随机函数用法中，密钥分布与允许查询范围决定可用的优势界。对密钥调度用到的哈希 $H$，提取操作采用
 
 $$
 \operatorname{Extract}(\mathrm{salt},\mathrm{IKM})
 =\operatorname{HMAC}_H(\mathrm{salt},\mathrm{IKM}),
 $$
 
-其中 $\mathrm{IKM}$ 是输入密钥材料。给定扩展密钥 $K$、字节串 $\mathrm{info}$ 和输出长度 $\ell$，令 $T_0=\epsilon$，逐块计算
+其中 $\mathrm{IKM}$ 是输入密钥材料。提取步骤的目标是从带有未知性的材料得到可用的短密钥。相应的分析要指定输入分布和盐的条件。若在给定公开盐和上下文后，输入只有 $2^a$ 种可能，则确定性映射的 $b$ 位输出也至多落在 $2^a$ 个值上。对这个输出支持集，实际分布的概率为 $1$，均匀分布的概率至多是 $2^{a-b}$。所以在 $a<b$ 时，两分布的全变差距离至少为 $1-2^{a-b}$。这个计算给出了提取步骤依赖输入未知性的原因。扩展阶段则使用已经得到的密钥与 HMAC 的计算假设，为不同上下文派生输出。 [RFC 2104 §2，HMAC](https://www.rfc-editor.org/rfc/rfc2104.html#section-2) · [RFC 5869 §3，HKDF 的用法和假设](https://www.rfc-editor.org/rfc/rfc5869.html#section-3)
+
+给定扩展密钥 $K$、字节串 $\mathrm{info}$ 和输出长度 $\ell$，令 $T_0=\epsilon$，逐块计算
 
 $$
 T_i=\operatorname{HMAC}_H\bigl(K,T_{i-1}
@@ -111,6 +121,14 @@ $T$ 是认证标签，$\bot$ 表示验证失败。标准允许在输出格式中
 AEAD 保护的是记录层配置覆盖的数据。网络观察者仍可看到连接端点、时序和记录大小的某些信息，端点应用也会得到解密后的内容。防止一笔业务重复执行还需要应用层语义。同一笔操作在两个连接中分别发送时，要由应用判断它代表一笔还是两笔交易。
 
 ### AES-GCM 的两层有限域运算
+
+这里沿用[多项式商域的构造](02-plain-rsa-ecc.md)。AES 把字节的第 $i$ 个低位读成 $X^i$ 的系数，用模 $X^8+X^4+X^3+X+1$ 的乘法。例如十六进制字节 $\mathtt{83}$ 对应 $X^7+X+1$，乘以 $\mathtt{02}$ 再取余得到
+
+$$
+X(X^7+X+1)\equiv X^4+X^3+X^2+1,
+$$
+
+即字节 $\mathtt{1d}$。GHASH 的域则以 $X^{128}+X^7+X^2+X+1$ 为模，其字符串最左位对应常数项。域的加法在这两种表示中都是异或。二者的模多项式、长度和位序各自决定乘法怎样落实到字节。 [FIPS 197 更新版，§4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf) · [SP 800-38D，§6.3](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf)
 
 AES 将一个 128 位数据块排成 $4\times4$ 字节的状态。它从主密钥展开轮密钥，起始时先加一次轮密钥。每轮分别做字节替换、行移位、列混合和轮密钥异或，最后一轮省去列混合。字节替换先在 $\mathbb F_{2^8}$ 中求逆（对 0 另外定义），再做仿射变换，引入非线性。行移位和列混合把原本局部的字节变化扩散到整个块。AES-128、AES-192、AES-256 的数据块大小都为 128 位。名称中的数字指密钥位数，三种配置分别采用 10、12、14 轮。 [NIST FIPS 197 §5](https://csrc.nist.gov/pubs/fips/197/final)
 

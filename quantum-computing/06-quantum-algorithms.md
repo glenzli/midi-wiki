@@ -81,7 +81,39 @@ $$
 \le \frac{1}{2Q}<\frac{1}{2r^2}.
 $$
 
-连分数近似定理保证约分后的 $s/r$ 会出现在 $y/Q$ 的收敛分数中。若 $s$ 和 $r$ 互素，分母就是 $r$。若两者有公因子，分母会变小。例如读到接近 $2/6$ 的值只给出 $1/3$。可通过校验模幂、重复抽样或合并不同分母筛出足够的信息。$s=0$ 提供了一个可能完全无用的样本。算法的时间界包括重复运行和经典后处理。[Shor 原始论文中的找阶分析](https://arxiv.org/abs/quant-ph/9508027)
+由于 $Q>r^2$，对 $0<s<r$，相位离整数边界至少 $1/r$，最近格点在上式中可直接作实数比较。$s=0$ 则只能在最近格点读到零。要从这样的精度恢复一个分数，还需要说明收敛分数为何会包含答案。
+
+### 怎样从近似相位恢复有理数
+
+正则连分数 $[a_0;a_1,\ldots]$ 将实数反复拆成整数部分与余下小数的倒数。截到 $a_j$ 得收敛分数 $p_j/q_j$。直接相乘矩阵 $\left(\begin{smallmatrix}a_i&1\\1&0\end{smallmatrix}\right)$ 得到
+
+$$
+\begin{pmatrix}p_j&p_{j-1}\\q_j&q_{j-1}\end{pmatrix}
+=\prod_{i=0}^j\begin{pmatrix}a_i&1\\1&0\end{pmatrix},\qquad
+p_jq_{j-1}-p_{j-1}q_j=(-1)^{j+1}.
+$$
+
+每项的分母只须保存当前和上一项。有理输入 $y/Q$ 的整除与取余就是欧几里得算法，生成收敛分数只用关于输入位数的多项式时间。
+
+按 Legendre 的判据，给定已约分且 $q>0$ 的分数 $p/q$，若 $|\vartheta-p/q|<1/(2q^2)$，则 $p/q$ 是 $\vartheta$ 的一个收敛分数。看 $q>1$ 的情况，$p/q$ 恰有两个有限展开，末项可由 $a_j\ge2$ 改写成 $a_j-1,1$。对任一展开记上一项为 $p_-/q_-$，其中 $0<q_-<q$。在展开末尾再接一个尾数 $t>1$，矩阵乘积给出 $(pt+p_-)/(qt+q_-)$，其值在 $p/q$ 和 $(p+p_-)/(q+q_-)$ 之间变动。上面的行列式等于 $\pm1$，所以这段区间的宽度是
+
+$$
+\left|\frac{p+p_-}{q+q_-}-\frac pq\right|
+=\frac1{q(q+q_-)}>\frac1{2q^2}.
+$$
+
+两个展开长度相差一，行列式符号相反，分别覆盖 $p/q$ 两侧。离 $p/q$ 足够近的 $\vartheta$ 因而有其中一个展开作前缀。$q=1$ 时，若 $\vartheta$ 在整数 $p$ 的右侧半单位内，首项就是 $p$，在左侧则以 $[p-1;1]$ 起始。$\vartheta=p/q$ 时分数本身就是最终收敛分数。 [Khrushchev，连分数与 Legendre 判据，定理 1.37](https://www.maths.ed.ac.uk/~v1ranick/papers/khrushchev.pdf)
+
+回到本题，$\vartheta=y/Q$。约分后的 $s/r$ 分母 $q=r/\gcd(s,r)$ 满足 $q\le r$，因此 $1/(2r^2)\le1/(2q^2)$，满足判据。读到接近 $2/6$ 的值只给出 $1/3$。当 $\gcd(s,r)=1$ 时才直接得到分母 $r$。设 $r\ge2$ 的不同素因子为 $p_1<\cdots<p_\ell$。均匀的 $s$ 与 $r$ 互素的概率，按这些素因子的整除条件作容斥，可下界为
+
+$$
+\frac{\varphi(r)}r=\prod_{i=1}^{\ell}(1-1/p_i)
+\ge\prod_{i=1}^{\ell}\frac{i}{i+1}
+=\frac1{\ell+1}
+\ge\frac1{1+\log_2 r}.
+$$
+
+这里用到 $p_i\ge i+1$ 和 $r\ge2^\ell$。再乘以相位估计落到最近格点的概率下界 $4/\pi^2$，一轮获得真阶作为候选分母的概率至少是逆多项式。检验 $a^{q}\equiv1\pmod N$ 只说明 $r$ 整除 $q$。按分母递增检验时，若真阶已在该轮的收敛分数中，首个通过的是 $r$。算法最后仍用算出的因子验证分解。 [Shor 原始论文中的找阶分析](https://arxiv.org/abs/quant-ph/9508027)
 
 ### 手算 $21$，相位落在网格之间
 
@@ -148,7 +180,16 @@ $$
 
 每小步的分裂误差始于二阶交换子，固定 $A,B,t$ 时，算子范数总误差随 $m$ 增加而按 $O(t^2/m)$ 下降。如果 $A,B$ 对易，表达式精确。实际模拟还要把物理哈密顿量映射到量子比特、制备初态与估计相关观测量。要用相位估计求能量，还需要初态在所目标的能量本征态上有足够重叠，选择能区分特征相位的模拟时间，并分配误差预算。[Lloyd 的通用量子模拟](https://doi.org/10.1126/science.273.5278.1073)
 
-**复杂度边界。** BQP 是量子模型上的有界错误多项式时间**判定**类。对每个输入，使用由经典多项式时间统一生成的多项式大小电路，在是实例上接受概率至少 $2/3$，在否实例上至多 $1/3$。固定的正间隙可以借独立重复和多数表决放大。已知 $\mathrm{BPP}\subseteq\mathrm{BQP}\subseteq\mathrm{PP}$，前一包含关系是否严格仍未知。分解本身有多位输出，常说的是 Shor 给出了有界错误的多项式时间量子算法。关于一般经典分解所需的时间，目前没有证明表明它必然超多项式。也没有已知的通用量子多项式时间算法可解所有 NP 完全问题。黑箱模型中的 Grover 下界受模型条件约束，不能直接变成对所有具有结构的经典或量子算法的下界。[Bernstein 与 Vazirani 的量子复杂度](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf) · [Arora 与 Barak 的量子计算章节](https://theory.cs.princeton.edu/complexity/ab_quantumchap.pdf)
+**复杂度边界。** 问题的输入长度记为 $n$。一族量子电路称为**统一**，如果有一个经典算法可在 $\operatorname{poly}(n)$ 时间内，由 $1^n$ 给出第 $n$ 条电路的描述。这些电路使用固定有限门集、$\operatorname{poly}(n)$ 规模和一个报告接受或拒绝的输出位。在[承诺问题](02-plain-computing.md) $(Y,N)$ 上，要求
+
+$$
+\forall x\in Y,\quad \Pr[C_{|x|}(x)=1]\ge\tfrac23,\qquad
+\forall x\in N,\quad \Pr[C_{|x|}(x)=1]\le\tfrac13.
+$$
+
+一般承诺问题所得的类记为 PromiseBQP。在 $Y\cup N$ 覆盖全部比特串的判定问题上，所得的是通常称为 BQP 的语言类。统一性保证了电路描述本身可算。若允许逐输入自由挑一条电路，即便只给一条「接受」和一条「拒绝」电路，选择规则仍能藏入整个问题的答案。在独立初始化的 $k$ 次运行中取多数，若单轮正确率至少 $2/3$，对独立伯努利结果应用 Hoeffding 界，失败概率至多 $e^{-k/18}$。因此固定常数成功阈值足以支持把全流程错误降到指定精度。 [Watrous，量子计算复杂度的统一电路与承诺问题](https://arxiv.org/abs/0804.3401)
+
+BPP 使用经典随机多项式时间并保留相同的有界错误要求。PP 只要求在是实例上接受概率严格大于 $1/2$，在否实例上至多 $1/2$。已知 $\mathrm{BPP}\subseteq\mathrm{BQP}\subseteq\mathrm{PP}$，前一包含关系是否严格仍未知。分解有多位输出，Shor 的算法给出的是可验证的因子。关于一般分解所需的经典时间，目前没有证明表明它必然超多项式。也没有已知的量子多项式时间算法可解所有 NP 完全问题。把黑箱下界用到实际算法上时，必须先说明显式输入是否真的只通过同样的查询接口提供。 [Bernstein 与 Vazirani 的量子复杂度](https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf) · [Arora 与 Barak 的量子计算章节](https://theory.cs.princeton.edu/complexity/ab_quantumchap.pdf)
 
 <div data-mb-exercise="grover-overrotation">
 

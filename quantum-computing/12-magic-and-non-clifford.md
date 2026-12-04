@@ -61,6 +61,20 @@ $$
 
 向量加法按模 2 进行。每个非零 $\ell\in L$ 来自非零的线性函数 $v\mapsto \lambda^\mathsf{T}v$，恰在 8 个位置取 1。因此 $L$ 中的字重量为 0 或 8，$\mathbf1+L$ 中的字重量为 15 或 7。$T^{\otimes15}$ 给计算基字 $b$ 乘上 $\omega^{|b|}$。由两组重量可知，横向 $T$ 在编码空间上正好等于逻辑 $T^\dagger$。从 $|\bar +\rangle$ 开始，做完横向 $T$，检验后解码，再加 $S$，无故障时就产生 $|A\rangle$。
 
+这一组重量还能放进更一般的**三正交**条件。设二元行向量 $g_i$ 的任意两条、任意三条不同的行都有偶数个共同为 $1$ 的位置。对比特 $b_i$，将逐坐标异或转成整数再求重量，有
+
+$$
+\begin{aligned}
+\left|\bigoplus_i b_i g_i\right|
+&\equiv \sum_i b_i|g_i|
+ -2\sum_{i<j}b_i b_j|g_i\wedge g_j|\\
+&\quad +4\sum_{i<j<k}b_i b_j b_k|g_i\wedge g_j\wedge g_k|
+ \pmod{8},
+\end{aligned}
+$$
+
+其中 $\wedge$ 是逐位乘积。恒等式 $\bigoplus_i y_i=(1-\prod_i(1-2y_i))/2$ 在每一位展开后，四重以上交项都是 $8$ 的倍数。三正交使三重项也消失，二重项留下的相位至多是 $(-1)^{b_i b_j}$，可用 $\mathrm{CZ}$ 补偿。一次项里偶数重量给 $S$ 的幂，奇数重量给一个 $T$ 与 $S$ 的幂。在行向量独立、可用 $b_i$ 作坐标的情形，这些 Clifford 补偿可在解码后的二进制坐标上执行。这里的四个线性函数行和全 $1$ 行满足三正交。要求两行或三行同时取 $1$，至少含一个线性条件，满足条件的向量个数是偶数，且不含零向量。上面的重量计算还确定了这个具体码实现的是哪一个逻辑相位。[Bravyi 与 Haah，三正交矩阵的门相位](https://arxiv.org/abs/1209.2426)
+
 编码本身可用 Clifford 门。把 $\mathbf1$ 和 $L$ 的四个生成元补成 15 维二进制空间的一组基，再用 CNOT 和交换门实现对应的可逆二进制变换。对四个辅助比特制备 $|+\rangle$ 后做这次变换，便把逻辑输入 $|x\rangle$ 和四个辅助比特的叠加态变为 $|\bar x\rangle$。每个 $X^\ell=\bigotimes_v X^{\ell_v}$ 只是置换同一个和式里的项，因而稳定 $|\bar x\rangle$。
 
 这样得到的计算基支撑来自四元二值仿射函数的真值表，删去 $v=0$ 那一位后，就是穿孔的一阶 Reed–Muller 码 $L+\langle\mathbf1\rangle$。完整的 CSS 稳定子由 $L$ 的 $X$ 检查与 $(L+\langle\mathbf1\rangle)^\perp$ 的 $Z$ 检查生成。它们有 $4+10=14$ 个独立检查，因此码空间承载一个逻辑比特。在只含 $Z$ 翻转的理想蒸馏模型中，下面只需测 $X$ 检查。
@@ -69,7 +83,7 @@ $$
 
 ## 为什么保留率和错误率要一起算
 
-设 $a=1-2p$。对任意 $w\in\mathbb F_2^{15}$，独立翻转模型给出 $\mathbb E[(-1)^{w\cdot e}]=a^{|w|}$。使用二进制字符的正交性，
+设 $a=1-2p$。对任意 $w\in\mathbb F_2^{15}$，独立翻转模型给出 $\mathbb E[(-1)^{w\cdot e}]=a^{|w|}$。把 $u=He$ 写成四比特综合征。在求和 $\sum_\lambda(-1)^{\lambda\cdot u}$ 中，$u=0$ 时每项都为 $1$。若 $u$ 的第 $j$ 位为 $1$，则 $\lambda$ 与 $\lambda+\mathbf e_j$ 两项抵消。这给出二进制字符的正交关系
 
 $$
 \mathbf1_{\{He=0\}}=\frac{1}{16}\sum_{\lambda\in\mathbb F_2^4}

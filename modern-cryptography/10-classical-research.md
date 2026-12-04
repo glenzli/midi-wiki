@@ -2,9 +2,21 @@
 
 通用群模型的下界、素域椭圆曲线的亚指数算法和数域筛法的启发式时间，可以同时成立。它们分别约束黑箱查询、显式坐标上的位运算和随机性模型下的预估成本。要比较 2026 年的几篇论文，先把这些量写进同一个问题，再看每项结果改动了哪条等式、哪项前提和哪一部分开销。本文按 2026 年 12 月 3 日可查的文本版本讨论。 [公开进展核查](09-current-evidence.md)
 
+## 一次查询、一次位运算与随机时间
+
+整数 $N\ge2$ 的输入位长是 $b=\lfloor\log_2 N\rfloor+1$。把 $N$ 看作计数对象时，$N^{0.1}$ 已是关于位长的指数级。模型规定每步计算的原语，因而“$\sqrt r$ 次群查询”和“$2^{o(b)}$ 次位运算”要分别标注。前者把一次群接口调用计一单位，后者还须计入坐标或其他编码上的算术。
+
+设 $T(x;R)$ 是固定输入 $x$ 上用随机带 $R$ 的耗时。对每个该规模输入都给出 $\mathbb E_RT(x;R)\le B(b)$，称为最坏输入上的期望界。如果先为输入选分布再对 $x,R$ 取平均，所得界只覆盖该分布下的平均代价。若有逐输入期望界，由 $T\ge kB(b)$ 的事件对期望的贡献可得
+
+$$
+\Pr_R[T(x;R)\ge kB(b)]\le \frac1k \qquad (k>0,\ B(b)>0).
+$$
+
+这给出相应的超时概率。若随机算法一旦停机就返回正确答案，且对每个输入的期望时间有限，它便以概率一停机。这是这里用的 Las Vegas 型保证。Monte Carlo 型算法允许一定错误概率，比较时还要单列成功率。后面的定理比较也要确认正文量化的是期望时间、最坏时间，还是每条随机带的空间。 [Boneh 与 Shoup，附录 D，概率算法](https://crypto.stanford.edu/~dabo/cryptobook/)
+
 ## 从随机标号推出平方根下界
 
-令 $G=\langle P\rangle$ 为素数阶 $r$ 的循环群。输入含 $P$ 和 $Q=[x]P$ 的标号，且 $x$ 在 $\mathbb F_r$ 中均匀选取。对每个群元素分配独立于其数学含义的随机唯一标号。算法可以比较所持有的标号，也可以提交手中的标号给加减法接口。先考虑只通过接口获得新标号的模型。这个模型允许不限量地计算标号字节，但同一元素的标号复用之外，标号内容不给曲线坐标或整数代表元。
+令 $G=\langle P\rangle$ 为素数阶 $r$ 的循环群。输入含 $P$ 和 $Q=[x]P$ 的标号，且 $x$ 在 $\mathbb F_r$ 中均匀选取。从至少含 $r$ 个标号的集合中均匀选取一个随机单射，给每个群元素分配不重复的标号。该单射独立于 $x$。算法可以比较所持有的标号，也可以提交手中的标号给加减法接口。先考虑只通过接口获得新标号的模型。这个模型允许不限量地计算标号字节，但同一元素的标号复用之外，标号内容不给曲线坐标或整数代表元。
 
 每个接口输出都可记为形式对象
 
@@ -14,7 +26,7 @@ $$
 
 这来自归纳。单位元是 $0$，$P$ 是 $1$，$Q$ 是 $X$，群加减只做线性组合。将 $X$ 换成真实秘密 $x$ 后，$A_i(x)$ 就是对应群元素相对于 $P$ 的系数。
 
-构造一个模拟接口。它完全忽略 $x$，给每个新出现的形式对象分配一个新随机标号，给完全相同的形式对象复用标号。算法看到模拟标号后仍可自适应提问，整条模拟轨迹却与 $x$ 无关。真实接口和模拟接口可以耦合，直到第一次有两个**不同**形式对象在 $x$ 处相等。对给定的模拟轨迹，每一对这样的对象至多排出一个可能的坏值，因为
+构造一个模拟接口。它完全忽略 $x$，给每个新出现的形式对象分配一个新随机标号，给完全相同的形式对象复用标号。算法看到模拟标号后仍可自适应提问，整条模拟轨迹却与 $x$ 无关。**耦合**是构造一对随机对象的联合分布，使它们分别保有指定的边缘分布。对模型中的真实接口和模拟接口，可以让两者在产生新标号时复用同一个选择，直到第一次有两个**不同**形式对象在 $x$ 处相等。只要此前记录相同，对手在两实验中的下一次询问也相同。任一共同轨迹上两实验的胜负相同，故胜率差至多是轨迹首次分开的概率。对给定的模拟轨迹，每一对这样的对象至多排出一个可能的坏值，因为
 
 $$
 A_i(x)=A_j(x)
@@ -34,7 +46,7 @@ $$
 
 ## ETH、精确计数与网络规模
 
-常见的确定性 ETH 断言，变量数为 $n$ 的 3-SAT 在最坏情况下不能用 $2^{o(n)}$ 乘输入规模多项式的时间决定。这里 $n$ 是变量数，3 是固定的子句宽度。精确计数问题 #$k$-SAT 要求给出 $k$-CNF 的满足赋值数 $Z$。比较 $Z>0$ 就能解决判定，因此若 #3-SAT 的精确计数可在 $2^{o(n)}$ 时间完成，判定版 ETH 也失败。
+常见的确定性 ETH 断言，变量数为 $n$ 的 3-SAT 在最坏情况下不能用 $2^{o(n)}$ 乘输入规模多项式的时间决定。这里 $n$ 是变量数，3 是固定的子句宽度。一个 $k$-CNF 是许多子句的合取，每个子句是至多 $k$ 个文字的析取，一个文字是变量或其否定。输入规模还包括全部子句描述。精确计数问题 #$k$-SAT 要求给出满足赋值数 $Z\in[0,2^n]$，只需至多 $n+1$ 位表示结果。比较 $Z>0$ 就能解决判定，因此把精确计数送进亚指数时间也会否定判定版 ETH。计数版假设对精确值提出时间下界，这一步归约只从计数指向判定。要在不同问题之间传递亚指数性，归约还要控制决定指数的参数。比如把 $n$ 变成 $n^2$ 后，原来的 $2^{m^{2/3}}$ 会在新参数下变为 $2^{n^{4/3}}$。 [Impagliazzo、Paturi 与 Zane，保持亚指数性的归约](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/ImpagliazzoPaturiZane_2001_jcss.pdf)
 
 OpenAI 论文标注 2026 年 10 月 17 日、10 月 25 日修订。其定理 1.1 对任意固定宽度 $k$ 和 $M$ 个子句，报告确定性的精确计数时间
 
@@ -60,9 +72,18 @@ $$
 
 把短关系想成 $[u]P+[v]Q=A_1+\cdots+A_m$。每个 $A_i$ 来自一个含约 $|G|^{1/m}$ 个元素的因子基，因子基由坐标标号上的随机哈希阈值选取。单个加法关系可以用 $O(b)$ 条共享位边表示，且最大度受控。于是由 $m$ 项组成的关系有 $O(mb)$ 条边。这里直接利用坐标的作用是提供能紧凑验证的成员资格、点加和因子基条件。这些谓词在随机标号的群黑箱内没有这样的表示。 [Akshima 等 v1.0，§1.3、§4.2 与 §5.1](https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/subexponential-ecdl.pdf)
 
-许多短关系可以写成一个线性方程组。以素数阶情形为例，设 $\mathbf x$ 记录因子基元素对 $P$ 的离散对数，关系写为 $A\mathbf x=\mathbf u+\xi\mathbf v$。若 $w^{\mathsf T}A=0$，则 $w^{\mathsf T}\mathbf u+\xi\,w^{\mathsf T}\mathbf v=0$。有一个组合使第二个系数非零，就唯一确定 $\xi$。论文用二阶矩保证找到足够关系，并论证随机性如何使消去后的系数可逆。这个论证是必要的，方程个数超过未知数只能保证有线性依赖，不能保证依赖包含想要的未知量。 [Akshima 等 v1.0，§5.1](https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/subexponential-ecdl.pdf)
+高亏格情形所用的群也延续了曲线章中的[零次除子类](05-elliptic-curves.md)。对奇特征上 $y^2=f(x)$ 的光滑超椭圆曲线，若 $f$ 无重根且次数为 $2g+1$，则亏格为 $g$，无穷远处有一个有理点。其 Jacobian 的有理点群可用零次除子类描述。标准的 Mumford 表示把一个类写成一对有限域上的多项式 $(u,v)$，其中 $u$ 首一、$\deg v<\deg u\le g$ 且 $u$ 整除 $f-v^2$，单位元用 $(1,0)$ 表示。以 $g=1$ 的仿射点 $(a,b)$ 为例，$u=X-a,v=b$，整除条件恰说明 $f(a)=b^2$。固定 $g$ 时，只需固定数量的有限域系数编码对象，这就是论文仍能写下短局部约束的一个条件。 [Mumford 表示，命题及算术](https://www.cerias.purdue.edu/assets/pdf/bibtex_archive/2009-07.pdf#page=44)
 
-Hasse 界给出 $\log_2 |G|=\Theta(b)$。按文章的推导，关系个数及线性代数的开销贡献指数项 $O(b/m)$，一次收缩的代价贡献 $O(mb/\sqrt{\log b})$。平衡两项，
+许多短关系可以写成一个线性方程组。以素数阶情形为例，设 $\mathbf x$ 记录因子基元素对 $P$ 的离散对数，关系写为 $A\mathbf x=\mathbf u+\xi\mathbf v$。若 $w^{\mathsf T}A=0$，则 $w^{\mathsf T}\mathbf u+\xi\,w^{\mathsf T}\mathbf v=0$。有一个组合使第二个系数非零，就唯一确定 $\xi$。论文用二阶矩控制找到足够关系的概率，并另外论证消去后的系数为何可逆。理解覆盖概率时，设 $X$ 为某个目标的可用表示数。由于 $X=X\mathbf 1_{\{X>0\}}$，Cauchy–Schwarz 不等式给出
+
+$$
+\Pr[X>0]\ \ge\ \frac{(\mathbb EX)^2}{\mathbb E(X^2)}
+\qquad\text{当 }0<\mathbb E(X^2)<\infty.
+$$
+
+若 $X$ 是多个候选成功指示量之和，$\mathbb E(X^2)$ 还计入两项同时成功的概率，故仅知道候选总数与各自均值还不足以判断覆盖。这解释了关系收集为什么要控制候选之间的相关性。即便找到了足够多的关系，也要另外证明其中有一个消去组合保留了想要的未知量。 [Akshima 等 v1.0，§5.1](https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/subexponential-ecdl.pdf)
+
+当 $G=E(\mathbb F_p)$ 是整个点群时，[Hasse 界](05-elliptic-curves.md)给出 $\log_2 |G|=\Theta(b)$。按文章的推导，关系个数及线性代数的开销贡献指数项 $O(b/m)$，一次收缩的代价贡献 $O(mb/\sqrt{\log b})$。平衡两项，
 
 $$
 \frac{b}{m}\asymp\frac{mb}{\sqrt{\log b}}
@@ -113,7 +134,7 @@ $$
 
 ## 数域筛法的 $1/3$ 指数从何而来
 
-令 $N$ 为待分解整数，$b=\lceil\log_2 N\rceil$，此处 $b$ 衡量整数位长。记 $L=\ln N$、$\ell=\ln\ln N$。写 $T(N)\le L_N[\alpha,c]$ 的渐近含义是
+令 $N\ge2$ 为待分解整数，$b=\lfloor\log_2 N\rfloor+1$ 衡量整数位长。记 $L=\ln N$、$\ell=\ln\ln N$。写 $T(N)\le L_N[\alpha,c]$ 的渐近含义是
 
 $$
 \limsup_{N\to\infty}
@@ -122,7 +143,27 @@ $$
 
 不同 $\alpha$ 改变指数增长的形状。同一个 $\alpha$ 下的 $c$ 约束最高阶项。比较复杂度界还要读该界是在给定输入上对随机位取期望、对输入分布取平均，还是对每个执行耗时取最坏值。 [Cogentic 预印本，定理 1.1](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf)
 
-一般数域筛法（GNFS）依赖收集大量平滑关系。$B$-平滑的整数只有不超过 $B$ 的素因子，数域一侧还有对应的素理想关系。作量级分析时，先把考察的值当成大小 $X$ 附近的随机整数，取 $u=\ln X/\ln B$。在相应的平滑数近似范围内，Dickman 函数给出对数概率尺度 $\ln\rho(u)=-(1+o(1))u\ln u$。把候选数值的对数尺度取为 $\ln X=\Theta(L^{2/3}\ell^{1/3})$。待选参数 $0<\gamma<2/3$ 控制因子基大小。设 $\ln B=L^{\gamma}\ell^{1-\gamma}$，则
+### 数域和整数怎样提供同一条关系
+
+先取一个在 $\mathbb Q[X]$ 中不可约的首一整数多项式 $f$，并用整数 $a,b$ 表示一对候选坐标。令 $K=\mathbb Q[X]/(f)$，记 $\theta=[X]$。这是数域，即 $\mathbb Q$ 的有限扩张。若整数 $m$ 满足 $f(m)\equiv0\pmod N$，则代入 $\theta\mapsto m\bmod N$ 给出从 $\mathbb Z[\theta]$ 到 $\mathbb Z/N\mathbb Z$ 的环同态。故数域侧的 $a-b\theta$ 与整数侧的 $a-bm$ 在模 $N$ 后对应同一值。对 $\alpha\in K$，范数 $\operatorname{Nm}_{K/\mathbb Q}(\alpha)$ 是线性映射 $x\mapsto\alpha x$ 的行列式，因而可乘。令 $d=\deg f$，对 $b\ne0$，从 $f(X)$ 的共轭根乘积得到
+
+$$
+\operatorname{Nm}_{K/\mathbb Q}(a-b\theta)=b^d f(a/b).
+$$
+
+这把数量级估计还原成一个整数的大小。
+
+数域整数环 $\mathcal O_K$ 由满足首一整数多项式的域内元素组成。$I\ne0$ 的整理想的范数为 $|\mathcal O_K/I|$。若 $\mathfrak p$ 为非零素理想，它的商是有限域，故范数是一个素数幂。比如 $K=\mathbb Q(i)$，$\mathcal O_K=\mathbb Z[i]$。模 $5$ 有 $X^2+1=(X-2)(X+2)$，因而上方有两个不同的素理想 $(5,i-2)$ 和 $(5,i+2)$。两者范数都为 $5$。这里的两个理想分别记录代入 $i=2$ 与 $i=-2$ 后消失的元素，即使范数相同也要分别编号。 [MIT 18.785，第 3、6 讲，理想分解与范数](https://math.mit.edu/classes/18.785/2025/lectures.html) · [Lenstra，数域筛法的两侧关系](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1993e/art.pdf)
+
+在整数侧，按素因子记录指数奇偶，并记录符号。在数域侧，整数环中的非零理想唯一分解为素理想乘积，故可按素理想记录奇偶。线性代数选出使这些奇偶一起归零的关系组合。数域侧的偶数指数说明乘积生成的主理想是理想的平方。要得到能映到模 $N$ 的元素平方，还需处理平方根理想的主化与单位。即使在 $\mathbb Z[i]$，单位 $i$ 的理想分解没有任何奇指数，$i$ 仍不是整数环中的平方，因为单位的平方只有 $\pm1$。因此真正输出前还须有两侧的元素平方证书，以及模 $N$ 后的重建。 [Lenstra，关系组合与平方根步骤](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1993e/art.pdf)
+
+### 平滑关系的概率怎么读
+
+$B$-平滑的整数只有不超过 $B$ 的素因子。因子基是在两边实际记录的一批小素数和小范数素理想。令 $\Psi(X,B)$ 统计 $[1,X]$ 中的 $B$-平滑整数，$u=\ln X/\ln B$。对固定 $u\ge1$，比例 $\Psi(X,X^{1/u})/X$ 趋于 Dickman 函数 $\rho(u)$。它在 $0\le u\le1$ 为 $1$，随后满足 $u\rho'(u)=-\rho(u-1)$。例如 $1<u\le2$ 时，右侧为 $-1$，积分得到 $\rho(u)=1-\ln u$。
+
+GNFS 使用的 $u$ 随规模增长，所以要用允许 $u$ 变化的估计。对任意固定 $\delta>0$，当 $u\to\infty$ 且 $u\le B^{1-\delta}$ 时，均匀整数模型有 $\ln(\Psi(X,B)/X)=-(1+o(1))u\ln u$。这个计数描述 $[1,X]$ 上的均匀输入。套用到筛选中的多项式值，特别是两侧同时平滑的事件，还要分析实际候选的分布与相关性。下面的指数平衡先采用这项量级模型。把候选数值的对数尺度取为 $\ln X=\Theta(L^{2/3}\ell^{1/3})$。 [Granville，平滑数综述，式 (1.1)、(1.5)、(1.12)](https://math.utoledo.edu/~codenth/Spring_13/3200/NT-books/Smooth_Numbers-Computational_Number_Theory_and_Beyond-Granville.pdf)
+
+待选参数 $0<\gamma<2/3$ 控制因子基大小。设 $\ln B=L^{\gamma}\ell^{1-\gamma}$，则
 
 $$
 \begin{aligned}
@@ -147,6 +188,10 @@ $$
 **Cogentic，11 月 25 日。** 主定理 1.1 在单一经典概率多带图灵机上给出完整分解。对每个固定 $N\ge2$，期望只对内部随机位取。预印本报告最坏情形期望位时间上界 $L_N[1/3,105]$，并在每条随机带上给出 $L_N[1/3,40]$ 的工作空间上界。算法以概率 1 停机，无错误输出，各素因子和重数可通过素性检验与相乘验证。文章将运行时间论证表述为无额外数论猜想。 [Cogentic，定理 1.1 与注记 1.2](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf)
 
 该证明瞄准的是 GNFS 启发式分析遗留的困难。它以权重计数代替直接把固定多项式取值当作均匀随机数，随机化两侧的定义多项式，并安排较大素理想经过多级下降逐步落进因子基。关键的一步是控制**条件分布**。下降的下一节点来自上一步已经成功选出的关系，后者会偏向某些素理想。若简单地在每层乘一个平均平滑概率，忽略的偏差会随层数累积。该文构造带权选择和逆向望远镜估计来抵消这类概率损耗，并另外证明代数平方证书与最终真因子的出现概率。 [Cogentic，§1.2、引理 4.6、引理 5.3](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf)
+
+### 这些上界分别采用了哪种零点假设
+
+Dirichlet 特征 $\chi$ 是剩余类单位群到复单位圆的同态，在非单位上延拓为零。它按同余类给整数加权，得到 $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$，这一定义式在 $\operatorname{Re}s>1$ 绝对收敛。Dirichlet GRH 对解析延拓中的非平凡零点断言 $\operatorname{Re}s=1/2$。取模 $1$ 的平凡特征就得到 Riemann $\zeta(s)$。数域上的 Dedekind ζ 函数则以该域的非零整理想为指标，写为 $\zeta_K(s)=\sum_{\mathfrak a\ne0}|\mathcal O_K/\mathfrak a|^{-s}$。它的 Euler 乘积由素理想给出，因此零点估计控制的是相应的理想计数。读复杂度定理时应核对其所用的函数族。一个 Dirichlet 零点假设与某个 Dedekind ζ 的无零区域各有适用对象。 [MIT 18.785，Dirichlet $L$ 函数](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf) · [MIT 18.785，Dedekind ζ 函数](https://math.mit.edu/classes/18.785/2017fa/LectureNotes19.pdf)
 
 **KeyBreak Part I，11 月 26 日。** 正文定理 1.1 报告完整分解的无条件 $L_N[1/3,1013]$ 期望位时间界。定理 1.2 在 Dirichlet $L$ 函数的广义黎曼假设（GRH）下给出 $L_N[1/3,2.97]$。输入是任意固定 $N\ge2$，这些时间均包含辅助整数分解成本。文章用同一随机多项式下的关系供应和加权出现频率，控制逐级生成的素理想请求。发布仓库的简述对 $2.97$ 的前提与原文有出入，定理 1.2 明列了 GRH。 [KeyBreak Part I，§1.1–1.2](https://github.com/ai4crypt/factoring/blob/main/factoring.pdf) · [项目记录](https://github.com/ai4crypt/factoring)
 

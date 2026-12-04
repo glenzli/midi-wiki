@@ -57,7 +57,7 @@ $$
   =\left\lfloor \frac{q y}{2^d}\right\rceil .
 $$
 
-在模 $q$ 圆周上，压缩选的是相距 $q/2^d$ 的最近网格点。解压时再取最近整数。因此重建值相对 $x$ 的居中误差 $\xi$ 满足 $|\xi|\le q/2^{d+1}+1/2$。把重建的两部分写作 $\widehat{\mathbf u}=\mathbf u+\boldsymbol\xi_u$、$\widehat v=v+\xi_v$，代回消项式可得
+这里的 $\lfloor x\rceil$ 取最近整数，恰在两个整数中间时取较大的那个。在模 $q$ 圆周上，压缩选的是相距 $q/2^d$ 的最近网格点。解压时再取最近整数。因此重建值相对 $x$ 的居中误差 $\xi$ 满足 $|\xi|\le q/2^{d+1}+1/2$。把重建的两部分写作 $\widehat{\mathbf u}=\mathbf u+\boldsymbol\xi_u$、$\widehat v=v+\xi_v$，代回消项式可得
 
 $$
 \begin{aligned}
@@ -69,7 +69,7 @@ $$
 
 单个位 $b\in\{0,1\}$ 的编码是 $\mu=\operatorname{Decompress}_1(b)$。将它加上偏差 $\Delta$ 后，$\operatorname{Compress}_1$ 比较其系数更靠近圆周上的 $0$ 还是 $q/2$。编码取整误差最多 $1/2$，因此 $|\Delta_i|<q/4-1/2$ 对每个居中系数成立时，一定解出原位。以 ML-KEM-768 为例，$q=3329$ 时 $|\Delta_i|\le831$ 已足够，$d_u=10,d_v=4$ 给出 $|\xi_{u,i}|\le2$、$|\xi_{v,i}|\le104$。解密关注的是包含多项式乘法后的总残差 $\Delta$。给每项取绝对值再相加会丢掉系数抵消，故实际失败率还要按参数和联合分布估计。[FIPS 203 §4.2.1、§5、§8](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
 
-一维玩具中取 $q=17,a=6,s=3,e=1$，公开 $t=as+e=2\bmod17$。发送方选择 $r=2,e_1=1,e_2=-1$，用 $\mu=8$ 表示位 1。计算得到 $u=13,v=11$。接收方算 $11-3\cdot13\equiv6\pmod{17}$，在模 17 的圆周上，6 距 8 为 2，距 0 为 6，所以判为位 1。残留误差是 $1\cdot2-1-3\cdot1=-2$，正好解释从 8 到 6 的偏差。这个标量模型只演示正确性。
+一维玩具中取 $q=17,a=6,s=3,e=1$，公开 $t=as+e=2\bmod17$。暂不计压缩，发送方选择 $r=2,e_1=1,e_2=-1$，用 $\mu=\operatorname{Decompress}_1(1)=9$ 表示位 1。计算得到 $u=13,v=12$。接收方算 $12-3\cdot13\equiv7\pmod{17}$，$\operatorname{Compress}_1(7)=\lfloor14/17\rceil=1$。残留误差 $1\cdot2-1-3\cdot1=-2$，正好解释从 9 到 7 的偏差。这个标量模型只演示正确性。
 
 ## ML-KEM 如何封装一个抗选择密文的秘密
 
@@ -107,7 +107,21 @@ $$
 \mathbf A\mathbf z-c\mathbf t=\mathbf A\mathbf y-c\mathbf s_2 .
 $$
 
-验证者可据此重建承诺的相关高位信息。实际标准还要处理公钥的舍入、提示信息、响应大小和挑战校验。签名侧的拒绝采样使公布的响应避开会暴露私钥分布的情形。安全分析研究的模块格问题和哈希模型，要依公式变体和具体论证区分。 [FIPS 204 §3、§6–7](https://csrc.nist.gov/pubs/fips/204/final)
+验证者可据此重建承诺的相关高位信息。实际标准还要处理公钥的舍入、提示信息、响应大小和挑战校验。 [FIPS 204 §3、§6–7](https://csrc.nist.gov/pubs/fips/204/final)
+
+### 拒绝采样怎样截去平移留下的边缘
+
+把签名响应先看成 $Z=Y+u$。在整数玩具模型里，$Y$ 在 $\{-B,\ldots,B\}^D$ 中均匀，位移 $u$ 固定且 $\|u\|_\infty\le S\le B$，其中 $B,S$ 是非负整数。各个 $u$ 会平移响应的支撑。统一只接受 $Z\in T=\{-B+S,\ldots,B-S\}^D$ 时，对每个 $z\in T$ 及每个允许的 $u$，$z-u$ 都是掩码集合里的唯一原像。因此
+
+$$
+\Pr[Z=z\mid u,Z\in T]=\frac1{|T|},\qquad
+\Pr[Z\in T\mid u]=\frac{|T|}{(2B+1)^D}
+  =\left(\frac{2(B-S)+1}{2B+1}\right)^D.
+$$
+
+例如 $D=1,B=3,S=1$ 时，保留的整数总是 $-2,-1,0,1,2$，接受概率为 $5/7$。代价是有些候选响应必须丢弃重抽。
+
+在 ML-DSA 中，挑战多项式 $c$ 有 $\tau$ 个 $\pm1$ 系数，若秘密系数的绝对值至多 $\eta$，则卷积 $c\mathbf s_1$ 的每个系数绝对值至多 $\beta=\tau\eta$。约化 $X^{256}=-1$ 决定折回项的符号。这个位移界进入 $\|\mathbf z\|_\infty<\gamma_1-\beta$ 的检查。真实挑战来自承诺的哈希，签名还有低位和提示等检查。把上述条件分布用于安全论证，需要同时说明怎样模拟挑战及其与掩码的依赖。 [FIPS 204 表 1、§6.2、算法 7](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf#page=34) · [量子随机预言机](../connections/04-quantum-adversaries.md)
 
 **SLH-DSA（FIPS 205）** 源自 SPHINCS+，主要依赖哈希安全性。根哈希承诺了树中的许多子结构。签名提供相应的一次性或少次签名材料和认证路径，验证者可逐层重算节点，最后与公钥中的根值核对。实际构造用 FORS 签署消息相关摘要，并用 WOTS+ 与多层树认证所需的公钥。私钥按规范导出子密钥和索引相关数据，签名者无须在每次签署后持久维护一个只能向前推进的叶节点编号。无状态运行带来的部署便利，与签名体积、签名速度等取舍同时存在。 [FIPS 205 §4、§6–10](https://csrc.nist.gov/pubs/fips/205/final)
 
@@ -127,12 +141,12 @@ $$
 
 <div data-mb-exercise="mlwe-noise-budget">
 
-**练习。** 仍用上面的模 17 玩具模型，把发送方误差 $e_2$ 从 $-1$ 改成 $-4$，其余保持不变。按最近候选解码得到哪个位？这一结果揭示了加密正确性的哪一条件？
+**练习。** 仍用上面的模 17 玩具模型，把发送方误差 $e_2$ 从 $-1$ 改成 $-4$，其余保持不变。按 $\operatorname{Compress}_1$ 解码得到哪个位？这一结果揭示了加密正确性的哪一条件？
 
 </div>
 
 <div data-mb-solution="mlwe-noise-budget-answer" data-mb-for="mlwe-noise-budget">
 
-**解答。** 合并误差变成 $1\cdot2-4-3\cdot1=-5$，还原值是 $8-5=3$。3 距候选 0 更近，于是解出位 0。要使接收人正确，合并误差与压缩等带来的偏差须共同落在原码字的判决区域。真实方案按噪声分布和参数估计失败概率。
+**解答。** 合并误差变成 $1\cdot2-4-3\cdot1=-5$，还原值是 $9-5=4$，而 $\operatorname{Compress}_1(4)=\lfloor8/17\rceil=0$，于是解出位 0。要使接收人正确，合并误差与压缩等带来的偏差须共同落在原码字的判决区域。真实方案按噪声分布和参数估计失败概率。
 
 </div>

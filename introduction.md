@@ -22,4 +22,15 @@
 
 书中会反复用到两种离散运算。模 $n$ 运算把数约化到余数，$[k]G$ 记群中把同一个点相加 $k$ 次。量子部分用 $|\psi\rangle$ 表示纯态，用 $\rho$ 表示密度矩阵。每章首次需要新的概念时先给小例子或定义，再使用相应公式。习题可以在本章内回查思路，最后还有一组[联读习题和解答](connections/03-worked-problems.md)。
 
+书中的谱分解、矩阵范数、张量积和近似分析，只在用到时提示相关结论。密码证明和量子算法另有自己的数学工具，各章在第一次使用时交代对象及条件。多章共用的全变差、迹距离、半钻石距离、条件熵与平滑最小熵集中在[概率距离、量子信道与熵](appendices/quantum-information-tools.md)。
+
+| 正文里的问题 | 数学出处 |
+| --- | --- |
+| 为什么基点的阶能决定标量的模数？ | [有限域、子群、陪集和同态](modern-cryptography/02-plain-rsa-ecc.md) |
+| 归约里的优势和查询损失如何计量？ | [安全游戏与可忽略优势](modern-cryptography/07-security.md) · [量子预言机](connections/04-quantum-adversaries.md) |
+| 周期和曲线上的隐藏关系如何变成测量读数？ | [相位估计与连分数](quantum-computing/06-quantum-algorithms.md) · [有限阿贝尔群的傅里叶抽样](connections/01-shor-and-public-keys.md) |
+| 为什么同一个综合征可能对应不同逻辑错误？ | [Pauli 算符与逻辑算符](quantum-computing/08-error-correction.md) · [CSS 码的链与同调](quantum-computing/10-scalable-fault-tolerance.md) |
+| 模格的秩、欧氏维数和噪声长度怎样区分？ | [模格、对偶格和离散高斯](modern-cryptography/11-lattice-research.md) |
+| 怎样把电路或误码统计写成可核验的条件？ | [算术化与量子验证](connections/05-verifying-quantum-computations.md) · [熵不确定关系与有限密钥](connections/06-quantum-key-distribution.md) |
+
 理论结果会写出适用的数学与计算模型。设备纪录和标准状态都随时间变化。在有关章节中，估算、实验和部署证据各自注明来源，带日期的证据表留在附录中。

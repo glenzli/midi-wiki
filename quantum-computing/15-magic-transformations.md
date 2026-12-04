@@ -22,7 +22,15 @@ L(\rho)^n\ \ge\ p L(\sigma)^m+(1-p),
 p\ \le\ \frac{L(\rho)^n-1}{L(\sigma)^m-1}\quad\text{若 }L(\sigma)>1.
 $$
 
-这两个界只给出不能超越的数值。证明某个 $p$ 可达到，还需要实际协议。若目标只近似等于 $\sigma^{\otimes m}$，则先要控制近似输出的资源量。mana 一般不具有渐近连续性，不能把带固定输出误差的极限速率直接代进上面的精确转化式。[Veitch 等，第 IV 节与附录 B](https://arxiv.org/abs/1307.7171)
+这两个界只给出不能超越的数值。证明某个 $p$ 可达到，还需要实际协议。若目标只近似等于 $\sigma^{\otimes m}$，则先要控制近似输出的资源量。mana 的迹距离连续性会随维数变差。这个问题在误差趋于零时仍可能出现。用一个 $L(\psi)>1$ 的态和一个 $L(\tau)=1$ 的免费态，令 $t_n=n^{-2}$，混合出 $\omega_n=(1-t_n)\tau^{\otimes n}+t_n\psi^{\otimes n}$。两态 $\omega_n$ 与 $\tau^{\otimes n}$ 的迹距离至多 $t_n$。但由 Wigner 表的线性以及正、反三角不等式，
+
+$$
+t_n L(\psi)^n-(1-t_n)
+\ \le\ L(\omega_n)\ \le\
+t_n L(\psi)^n+(1-t_n).
+$$
+
+因此 $\mathcal M(\omega_n)/n\to\log_2 L(\psi)>0$，而 $\mathcal M(\tau^{\otimes n})/n=0$。这就是渐近连续性失败的具体含义。对近似转化，需要给出随输出维数有效的误差与资源量的关系，才能把精确转化的界变成速率界。[Veitch 等，第 IV 节与附录 B](https://arxiv.org/abs/1307.7171)
 
 ## 同样的 mana，还要比较什么
 
@@ -44,7 +52,7 @@ $$
 
 例如 $W_S(0,p)=-(\omega^p+\omega^{-p})/6$，所以三个值依次为 $-1/3,1/6,1/6$。两态的负值总量都为 $1/3$，mana 都为 $\log_2(5/3)$。[Veitch 等，三能级的两个极大 mana 态](https://arxiv.org/abs/1307.7171)
 
-再量它们与免费态的最大保真度。令 $F_{\rm stab}(\rho)=\max_{\tau\in\mathsf{STAB}}F(\rho,\tau)$，采用平方保真度的约定。对纯态，最大值可以只在纯稳定子态上取，因为被优化的量 $\langle\psi|\tau|\psi\rangle$ 是线性的。保真度在同一个量子信道作用到两边时不会降低，而确定性稳定子操作会把免费态送到免费态。因此 $F_{\rm stab}$ 在这类转化下不会降低。
+再量它们与免费态的最大保真度。令 $F_{\rm stab}(\rho)=\max_{\tau\in\mathsf{STAB}}F(\rho,\tau)$，其中 $F(\rho,\tau)=\|\sqrt\rho\sqrt\tau\|_1^2$ 是平方保真度。对纯态，最大值可以只在纯稳定子态上取，因为被优化的量 $\langle\psi|\tau|\psi\rangle$ 是线性的。保真度在同一个量子信道作用到两边时不会降低，而确定性稳定子操作会把免费态送到免费态。因此 $F_{\rm stab}$ 在这类转化下不会降低。
 
 $|N\rangle$ 与 $|1\rangle$ 的平方重叠为 $2/3$。$|S\rangle$ 和计算基的最大平方重叠为 $1/2$。余下的单 qutrit 纯稳定子基由等幅二次相位态给出，在 $|1\rangle,|2\rangle$ 上的相对相位是三次单位根之一。和 $|S\rangle$ 的平方重叠为 $\lvert u-v\rvert^2/6$，其中 $u,v$ 是三次单位根，也至多为 $1/2$。所以 $F_{\rm stab}(N)\ge2/3>F_{\rm stab}(S)=1/2$，确定性地将一份 Norrell 态变成一份 Strange 态不可行。mana 的等号没有排除这个方向，保真度给出了排除证据。
 
@@ -102,7 +110,7 @@ $$
 **为什么单量子比特出不了免费八面体。** 一比特 Pauli 信道把 Bloch 三个坐标分别乘上 $\lambda_X,\lambda_Y,\lambda_Z$。其四个 Pauli 误差概率为 $(1\pm\lambda_X\pm\lambda_Y\pm\lambda_Z)/4$，取偶数个负号。转置再翻转 $\lambda_Y$ 的符号，于是 PPT 条件要求两组共八个不等式都成立，等价于
 $\lvert\lambda_X\rvert+\lvert\lambda_Y\rvert+\lvert\lambda_Z\rvert\le1$。任何输入的输出 Bloch 向量都落在稳定子八面体内。反过来，各 Pauli 轴上的去相位信道可输出八面体顶点，故 $\mathcal B_1=\mathsf{STAB}_1$。
 
-**怎样确知三量子比特已经越出免费集合。** 可以用二进制向量 $a,b\in\mathbb F_2^3$ 表示 Pauli 串 $P_{a,b}$。每个位置的 $(a_i,b_i)$ 分别以 $(0,0),(1,0),(1,1),(0,1)$ 对应 $I,X,Y,Z$。选 $a,b$ 都非零且 $a\cdot b=0$ 的 21 个标签。取信道 $\mathcal F$ 以 $1/8$ 概率施加恒等，另外每种所选 Pauli 以 $1/24$ 概率共轭。一个标签 $P_{c,d}$ 的特征值由误差反对易时的负号给出，
+**怎样确知三量子比特已经越出免费集合。** 沿用[Pauli 的二进制标签](08-error-correction.md#稳定子逻辑算符与距离)，用 $a,b\in\mathbb F_2^3$ 表示 Pauli 串 $P_{a,b}$。每个位置的 $(a_i,b_i)$ 分别以 $(0,0),(1,0),(1,1),(0,1)$ 对应 $I,X,Y,Z$。选 $a,b$ 都非零且 $a\cdot b=0$ 的 21 个标签。取信道 $\mathcal F$ 以 $1/8$ 概率施加恒等，另外每种所选 Pauli 以 $1/24$ 概率共轭。一个标签 $P_{c,d}$ 的特征值由误差反对易时的负号给出，
 
 $$
 \lambda_{c,d}=\frac18+\frac1{24}
@@ -122,11 +130,13 @@ $$
 
 $t$ 无理，故负号式等于 $0$ 就迫使 $A=B=0$，正号式也等于 $0$。若 $\rho_B$ 是稳定子混合，在 $\phi_-$ 上的零期望会迫使每个取正权重的投影都满足这条零条件，于是在 $\phi_+$ 上的期望也为零，矛盾。[预印本命题 5 与附录 I.3](https://arxiv.org/html/2611.34872v1)
 
-结合论文调用的纯态归约定理，任意纯的多量子比特非稳定子态都能经稳定子操作归约出一份单比特魔态。$\mathcal B_1$ 中没有这样的输出，因此任何 $\mathcal B_n$ 输入都无法蒸馏出纯魔态。对每个固定维数的目标，$\mathcal B_n$ 紧且目标在其外，保真度还有严格小于 $1$ 的上界。三比特态 $\rho_B$ 就给出例子，附加免费比特可延伸到更多比特。这里证明了某些非稳定子态不可蒸馏。要决定给定混态能否蒸馏，还需要检验它属于哪个区域，以及哪些条件能给出正向协议。[预印本推论 3 与讨论](https://arxiv.org/abs/2611.34872v1) · [Reichardt 的纯态归约](https://arxiv.org/abs/quant-ph/0608085)
+结合论文调用的纯态归约定理，任意纯的多量子比特非稳定子态都能经稳定子操作归约出一份单比特魔态。$\mathcal B_1$ 中没有这样的输出，因此任何 $\mathcal B_n$ 输入都无法蒸馏出纯魔态。对每个固定的输出比特数 $m$，允许的 PPT Pauli 概率向量是单纯形与闭的 Choi 正性约束的交集，和输入态空间都紧。$\mathcal E(\omega)$ 因而遍历一个紧集。由 Carathéodory 定理，取凸包时在 $m$ 比特的态空间里至多要混合 $4^m$ 个这样的态，故 $\mathcal B_m$ 也紧。与固定纯魔态的保真度是连续函数，只在输出等于目标时为 $1$，于是在 $\mathcal B_m$ 上有严格小于 $1$ 的最大值。这个界适用于任意输入副本数及所有非零概率保留分支。三比特态 $\rho_B$ 就给出例子，附加免费比特可延伸到更多比特。这里证明了某些非稳定子态不可蒸馏。要决定给定混态能否蒸馏，还需要检验它属于哪个区域，以及哪些条件能给出正向协议。[预印本推论 3 与讨论](https://arxiv.org/abs/2611.34872v1) · [Reichardt 的纯态归约](https://arxiv.org/abs/quant-ph/0608085)
 
 ## 催化剂改变转化线路，仍要还账
 
-理想的催化转化有形如 $\rho\otimes\gamma\longrightarrow\sigma\otimes\gamma$ 的输入输出。末尾的 $\gamma$ 必须可以独立回收。只检查它的边缘态完好，若还与输出相关，下一轮的独立资源假设就可能已经变了。
+理想的催化转化有形如 $\rho\otimes\gamma\longrightarrow\sigma\otimes\gamma$ 的输入输出。末尾的 $\gamma$ 必须可以独立回收。只检查催化剂的边缘态会漏掉它与已交付输出的相关性。例如两位等权的 $00,11$ 经典混合，两侧边缘均为 $I/2$，联合态距两个边缘的乘积的迹距离却为 $1/2$。
+
+一个可复用的近似保证可以写在完整的输出上。设协议每次加入一份新输入，对理想输入 $\rho\otimes\gamma$ 的输出与 $\sigma\otimes\gamma$ 的迹距离至多 $\varepsilon$，并以迹保持信道运行。保留先前交付的输出，再把一次协议作用到催化剂与新输入上。由距离的信道收缩性，当前实际联合态与理想联合态的偏差在这一步至多保持原值。再用一次 $\varepsilon$ 的保证作三角估计，$N$ 轮之后与 $\sigma^{\otimes N}\otimes\gamma$ 的总迹距离至多 $\min(1,N\varepsilon)$。若实验有拒收分支，应用这一论证时要把失败标志也纳入输出。对成功分支另行条件化时，还要处理成功概率与条件误差。[态距离和信道收缩](../appendices/quantum-information-tools.md)
 
 Gidney 和 Fowler 给出一个量子比特工厂里的具体例子。以 $|\mathrm{CCZ}\rangle=\mathrm{CCZ}|+\rangle^{\otimes3}$ 为原料，再借一份 $|T\rangle=T|+\rangle$，理想转化交付两份新的 $|T\rangle$ 并返还一份，即
 

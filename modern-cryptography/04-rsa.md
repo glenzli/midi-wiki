@@ -14,7 +14,16 @@ n=pq,\qquad
 \lambda(n)=\operatorname{lcm}(p-1,q-1).
 $$
 
-$\varphi(n)$ 是单位群的阶，$\lambda(n)$ 是单位群的指数，即每个单位的阶都整除它。取与 $\lambda(n)$ 互素的公钥指数 $e$，求私钥指数 $d$ 使 $ed\equiv 1\pmod{\lambda(n)}$。公钥包含 $(n,e)$，实际私钥通常保存 $d$ 和加速运算用的素因子相关参数。生产密钥的常见公钥指数是 $65537$。这里把教材 RSA 的两个映射写为
+$\varphi(n)$ 是单位群的阶，$\lambda(n)$ 是单位群的指数，也就是所有单位的阶的最小公倍数。把余数同时送到模 $p$ 和模 $q$ 的两个分量，
+
+$$
+\mathbb Z/n\mathbb Z \longrightarrow \mathbb F_p\times\mathbb F_q,\qquad
+[x]_n\longmapsto([x]_p,[x]_q).
+$$
+
+这个映射保加法和乘法。若两个整数在两分量都相等，它们的差同时被 $p,q$ 整除，故被 $n$ 整除。两边大小相同，所以这是环同构。限制到单位群时，像正好是非零分量的全部组合。两个有限域的乘法群分别是阶为 $p-1$、$q-1$ 的循环群，因此共同指数的最小值是 $\operatorname{lcm}(p-1,q-1)$。均匀选择单位时，两分量也分别均匀且独立，这是第四编计算 Shor 后处理成功率的条件。 [有限域乘法群与元素的阶](02-plain-rsa-ecc.md)
+
+取与 $\lambda(n)$ 互素的公钥指数 $e$，求私钥指数 $d$ 使 $ed\equiv 1\pmod{\lambda(n)}$。公钥包含 $(n,e)$，实际私钥通常保存 $d$ 和加速运算用的素因子相关参数。生产密钥的常见公钥指数是 $65537$。这里把教材 RSA 的两个映射写为
 
 $$
 \operatorname{E}(m)=m^e\bmod n,\qquad

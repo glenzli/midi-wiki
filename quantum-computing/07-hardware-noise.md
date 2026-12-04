@@ -12,14 +12,14 @@ $$
 
 若等待区间内 $H$ 恒定，则 $U(t)=e^{-iHt/\hbar}$。硬件的控制模型常写成 $H(t)=H_0+\sum_j u_j(t)H_j$。$H_0$ 包含未驱动时的能级和固定耦合，$H_j$ 描述可控通道，$u_j(t)$ 是脉冲包络。不同时间的 $H(t)$ 可能不对易，实际演化要按时间顺序组合。编译器先选逻辑门的本征操作组合，低层控制再按标定结果选择脉冲幅度、频率、相位和持续时间。
 
-以受谐振微波驱动的一个两能级近似为例。在适当的旋转参考系和旋波近似下，选定相位与失谐的符号约定，可把有效驱动写为
+以一个受近谐振微波驱动的两能级模型为例。实验系的哈密顿量取为 $\hbar\omega_0 Z/2+\hbar\Omega(t)\cos(\omega_d t+\phi)X$。令 $V(t)=e^{-i\omega_d t Z/2}$，将旋转系的态定义为 $V^\dagger|\psi(t)\rangle$。对这个乘积求导，旋转系哈密顿量为 $V^\dagger H V-i\hbar V^\dagger\dot V$。第一项中的 $X$ 变成 $\cos(\omega_d t)X-\sin(\omega_d t)Y$，再与驱动余弦相乘，分出慢项和频率为 $2\omega_d$ 的快项。近谐振弱驱动下，失谐与 Rabi 频率远小于 $\omega_d$，且包络在一个载波周期内变化很小。旋波近似保留慢项，得到
 
 $$
 H_{\mathrm{eff}}(t)=\frac{\hbar}{2}
 \bigl[\Omega(t)(\cos\phi\,X+\sin\phi\,Y)+\Delta Z\bigr].
 $$
 
-$\Omega$ 是 Rabi 角频率，$\phi$ 是驱动相位，$\Delta$ 是所选符号约定下的角频率失谐。设 $\Delta=0$、$\phi$ 恒定，各时刻的哈密顿量沿同一轴，转角为 $\theta=\int\Omega(t)\,\mathrm dt$。令 $\phi=0$，则
+$\Omega$ 是 Rabi 角频率，$\phi$ 是驱动相位，$\Delta=\omega_0-\omega_d$ 是这里的角频率失谐。这个近似的准确度依赖脉冲和时间尺度，短而强的脉冲还需计入被略去的快项及更高能级。设 $\Delta=0$、$\phi$ 恒定，各时刻的哈密顿量沿同一轴，转角为 $\theta=\int\Omega(t)\,\mathrm dt$。令 $\phi=0$，则
 
 $$
 U=R_X(\theta)=\cos(\theta/2)I-i\sin(\theta/2)X.
@@ -37,7 +37,14 @@ $$
 H=4E_C(\hat n-n_g)^2-E_J\cos\hat\varphi .
 $$
 
-$E_C$ 是由电容决定的充电能，$E_J$ 是约瑟夫森能，$\hat n$ 和 $\hat\varphi$ 表示电荷数和超导相位自由度，$n_g$ 是无量纲偏置电荷。器件有多个能级，最低两级用作计算空间。余弦势产生的非等间距能谱使控制脉冲能选中 $|0\rangle\leftrightarrow|1\rangle$，抑制 $|1\rangle\leftrightarrow|2\rangle$ 的非预期跃迁。加快脉冲时频谱通常会展开，泄漏风险上升，工程上用整形和标定平衡速度与选择性。
+$E_C$ 是由电容决定的充电能，$E_J$ 是约瑟夫森能，$\hat n$ 和 $\hat\varphi$ 表示电荷数和超导相位自由度，$n_g$ 是无量纲偏置电荷。器件有多个能级，最低两级用作计算空间。在 $n_g=0$、$E_J/E_C\gg1$ 且只看低能级时，可把余弦势在最低点附近保留到四次。二次部分是谐振子，间隔为 $\sqrt{8E_JE_C}$。用其升降算符写 $\hat\varphi=(2E_C/E_J)^{1/4}(a+a^\dagger)$，四次项便是 $-E_C(a+a^\dagger)^4/12$。在编号为 $m$ 的谐振子态上，四次项的矩阵元可由 $(a+a^\dagger)^2|m\rangle$ 的范数平方读出，为 $-E_C(6m^2+6m+3)/12$。加上一阶能量修正，便有
+
+$$
+E_1-E_0\simeq\sqrt{8E_JE_C}-E_C,\qquad
+E_2-E_1\simeq\sqrt{8E_JE_C}-2E_C.
+$$
+
+这个近似给出两种跃迁的频率差约为 $E_C/\hbar$，因此能用频率分辨 $|0\rangle\leftrightarrow|1\rangle$ 与 $|1\rangle\leftrightarrow|2\rangle$。加快脉冲时频谱通常会展开，泄漏风险上升，工程上用整形和标定平衡速度与选择性。
 
 器件放在低温环境中，借低热激发概率和主动复位制备近似 $|0\rangle$。对理想热平衡的两能级系统，概率比为 $p_1/p_0=\exp[-h\nu_{01}/(k_BT)]$。实际装置仍受热辐射、非平衡噪声和控制误差影响，复位保真度要独立测量。[Koch 等对 transmon 的分析](https://doi.org/10.1103/PhysRevA.76.042319)
 
@@ -95,6 +102,19 @@ $$
 
 最后一个等式用到 $\sum_\mu|\mu\rangle\langle\mu|=I_E$ 和 $U^\dagger U=I$，因此 $\operatorname{Tr}\mathcal E(\rho)=\operatorname{Tr}\rho$。若把 $\mathcal E$ 施加到纠缠态的一侧，每一项仍是由 $I_R\otimes K_\mu$ 作的共轭，联合态保持正半定。若前一门已使系统与环境相关，后一门的初始联合态未必能写成这一步的乘积，逐门独立信道就需要另行验证。[Watrous 的量子信道表示](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels) · [完全正性的推导与信道容量](17-channel-capacity.md)
 
+### 从无记忆信道到 Lindblad 生成元
+
+一种连续时间模型把系统的状态变化写成一族有限维信道 $\mathcal E_t$，满足 $\mathcal E_0=\operatorname{id}$、$\mathcal E_{t+s}=\mathcal E_t\mathcal E_s$，并在 $t=0$ 连续。这称为量子动力学半群。时间均匀且环境记忆可忽略时，可以用它表示空闲演化。生成元 $\mathcal L$ 给出 $\dot\rho=\mathcal L(\rho)$，由 Gorini–Kossakowski–Sudarshan–Lindblad 定理可写成
+
+$$
+\mathcal L(\rho)=-\frac i\hbar[H,\rho]
++\sum_j\gamma_j\left(L_j\rho L_j^\dagger
+-\frac12\{L_j^\dagger L_j,\rho\}\right),
+\qquad \gamma_j\ge0 .
+$$
+
+$\{A,B\}=AB+BA$，各耗散项中，反对易部分的迹恰好抵消 $L_j\rho L_j^\dagger$ 的迹。取 $H=0$、唯一的跃迁算符 $L=|0\rangle\langle1|$ 和 $\gamma=1/T_1$，代入便有 $\dot\rho_{11}=-\gamma\rho_{11}$、$\dot\rho_{01}=-\gamma\rho_{01}/2$。所以布居和相干项的衰减率差一倍，下面的有限时间信道也将给出这个关系。[Gorini、Kossakowski 和 Sudarshan，有限能级系统的完全正动力学半群](https://doi.org/10.1063/1.522979)
+
 ### 能量弛豫 $T_1$
 
 在零温、指数衰减的近似模型下，设 $\gamma=1-e^{-t/T_1}$。用一个环境比特记录是否释放了能量。取环境初始为 $|0\rangle_E$，联合演化将 $|0,0\rangle$ 保持为自身，将 $|1,0\rangle$ 送到 $\sqrt{1-\gamma}|1,0\rangle+\sqrt\gamma|0,1\rangle$。分别投影到两种环境记录，得到
@@ -132,7 +152,11 @@ $$
 
 ### 同样的单门误差可能累积得很不同
 
-假设每个理想恒等门都意外夹了同方向的微小旋转 $R_X(\delta)$。连续 $m$ 次的实际作用是 $R_X(m\delta)$。从 $|0\rangle$ 出发，得到错误比特的概率为 $\sin^2(m\delta/2)$。当 $m|\delta|\ll1$ 时，它随 $m^2$ 增长。若每步以独立概率 $p$ 随机翻转，最终为 $1$ 等价于翻转次数为奇数，概率为 $\bigl[1-(1-2p)^m\bigr]/2$，当 $mp\ll1$ 时约为 $mp$。因此一个平均门保真度无法单独决定长电路的表现。还需看系统误校准、随机误差、串扰、比特丢失和计算空间外的泄漏是否相关。
+假设每个理想恒等门都意外夹了同方向的微小旋转 $R_X(\delta)$。连续 $m$ 次的实际作用是 $R_X(m\delta)$。从 $|0\rangle$ 出发，得到错误比特的概率为 $\sin^2(m\delta/2)$。当 $m|\delta|\ll1$ 时，它随 $m^2$ 增长。若每步以独立概率 $p$ 随机翻转，最终为 $1$ 等价于翻转次数为奇数，概率为 $\bigl[1-(1-2p)^m\bigr]/2$，当 $mp\ll1$ 时约为 $mp$。两种单门误差确实可以有相同的平均门保真度。对理想恒等和纯输入 $|\psi\rangle$，令 $x=\langle\psi|X|\psi\rangle$。相干旋转的输出保真度为 $1-\sin^2(\delta/2)(1-x^2)$，随机翻转的为 $1-p(1-x^2)$。在 Bloch 球上均匀平均，$\mathbb E x^2=1/3$，故取 $p=\sin^2(\delta/2)$ 时，两者的平均不保真度都等于 $2p/3$。
+
+要给任意输入和后续测量加预算，可改用允许参考系的最坏情形距离 $d_\diamond$。这个例子里相干旋转距恒等信道为 $|\sin(\delta/2)|=\sqrt p$，而随机翻转为 $p$。前者可在联合纯态上优化，其两支输出的内积模长平方就是上面的保真度，取 $x=0$ 时距离最大。后者用信道差关于 $p$ 的线性性，并选一个与 $X$ 翻转后的态正交的输入即可取到。即使平均不保真度一致，最坏情形的单步距离也可以差一个平方根。[信道距离及其操作解释](../appendices/quantum-information-tools.md)
+
+在能分解为逐步信道的模型里，若第 $j$ 步与理想操作的距离不超过 $\eta_j$，逐一替换各步再用三角不等式，得到任意末端事件概率偏差至多 $\min(1,\sum_j\eta_j)$。测量与前馈也应把结果写入寄存器，作为同一线路的信道计入。这里的 $\eta_j$ 是包括参考系的距离。校准得到的平均门不保真度、某种指定状态的测错率和码的随机故障概率各有不同的定义。若环境在步骤间保有相关记录，需要验证逐步信道假设，或将带记忆的系统一并纳入分析。[信道的组合误差界](../appendices/quantum-information-tools.md)
 
 <div data-mb-exercise="relaxation-versus-dephasing">
 

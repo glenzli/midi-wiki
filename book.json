@@ -214,6 +214,11 @@
       "id": "crypto-current-evidence",
       "file": "modern-cryptography/09-current-evidence.md",
       "title": "附录 B · 密码学公开证据核查"
+    },
+    {
+      "id": "quantum-information-tools",
+      "file": "appendices/quantum-information-tools.md",
+      "title": "附录 C · 概率距离、量子信道与熵"
     }
   ],
   "components": {
